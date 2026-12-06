@@ -4,21 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#07090e" />
-  <title>Depleasure — Launching Soon</title>
+  <meta name="theme-color" content="#b88115" />
+  <title>Depleasure — Website Under Construction</title>
   <style>
     :root {
-      --bg: #07090e;
-      --surface: rgba(17, 21, 31, 0.72);
-      --surface-highlight: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --accent-border: rgba(245, 158, 11, 0.3);
-      --emerald: #10b981;
+      --bg-base: #b57f14;
+      --bg-light: #c9921e;
+      --bg-dark: #9e6c0d;
+      --ink: #17140f;
+      --ink-soft: #2d261a;
+      --pill-bg: #11100e;
+      --pill-text: #ffffff;
     }
 
     * {
@@ -33,324 +29,467 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 68% 70% at 62% 45%, rgba(235, 181, 56, 0.42), transparent 70%),
+        radial-gradient(circle at 12% 18%, rgba(255, 224, 130, 0.16), transparent 45%),
+        linear-gradient(145deg, var(--bg-light) 0%, var(--bg-base) 55%, var(--bg-dark) 100%);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 100vh;
-      padding: clamp(20px, 4vw, 40px);
-      line-height: 1.6;
+      padding: clamp(24px, 4vw, 48px);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      position: relative;
       overflow-x: hidden;
     }
 
-    /* Subtle architectural grid & ambient glow */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(245, 158, 11, 0.15), transparent 70%),
-        radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.09), transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
-      z-index: 0;
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 1;
+    .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
-    header {
+    header.container {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 24px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.04));
-      border: 1px solid var(--accent-border);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.12);
-    }
-
-    .brand-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      color: var(--ink);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: #fcd34d;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
+    .brand-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2.2s ease-in-out infinite;
+      background: var(--ink);
+      display: inline-block;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+    .status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(23, 20, 15, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    main {
+    main.container {
       margin-top: auto;
       margin-bottom: auto;
-      padding: 20px 0;
+      padding: clamp(32px, 5vw, 56px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 64px);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top-color: var(--surface-highlight);
-      border-radius: 24px;
-      padding: clamp(32px, 5vw, 56px);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
+    .copy {
+      max-width: 440px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: clamp(3rem, 6.4vw, 4.75rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
 
-    .lead {
-      color: var(--text-secondary);
-      font-size: clamp(1rem, 2vw, 1.125rem);
-      max-width: 48ch;
-      margin-bottom: 36px;
+    .subtitle {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 24px;
     }
 
-    .stages {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
+    .description {
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-bottom: 30px;
     }
 
-    .stage {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .stage.active {
-      background: rgba(245, 158, 11, 0.07);
-      border-color: rgba(245, 158, 11, 0.25);
-    }
-
-    .stage-top {
+    .actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
+      gap: 14px;
+    }
+
+    .cta-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(17, 16, 14, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
 
-    .stage.done .stage-state {
-      color: var(--emerald);
-      font-weight: 600;
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      background-color: #24211c;
+      box-shadow: 0 16px 32px rgba(17, 16, 14, 0.3);
     }
 
-    .stage.active .stage-state {
-      color: #fcd34d;
-      font-weight: 600;
+    .cta-btn:active {
+      transform: translateY(0);
     }
 
-    .stage-label {
+    .note-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(17, 16, 14, 0.09);
+      border: 1px solid rgba(17, 16, 14, 0.16);
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
+      color: var(--ink);
+      display: none;
     }
 
-    .stage.pending .stage-label {
-      color: var(--text-secondary);
+    .note-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
     }
 
-    footer {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .illustration {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .illustration svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .sign-assembly {
+      transform-origin: 310px 44px;
+      animation: gentleSway 6.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+
+    footer.container {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 24px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid rgba(23, 20, 15, 0.14);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
     }
 
-    .domains {
-      display: inline-flex;
+    .domain-list {
+      display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .domain-chip {
-      padding: 3px 10px;
+    .domain-pill {
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      background: rgba(23, 20, 15, 0.08);
+      border: 1px solid rgba(23, 20, 15, 0.16);
       font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .domain-chip.current {
-      border-color: rgba(255, 255, 255, 0.22);
-      color: var(--text);
+    .domain-pill.active {
+      background: var(--ink);
+      color: #f8d47c;
+      border-color: var(--ink);
     }
 
-    @media (max-width: 640px) {
-      .stages {
+    @media (max-width: 860px) {
+      main.container {
         grid-template-columns: 1fr;
+        text-align: center;
+        gap: 36px;
       }
-      footer {
+
+      .copy {
+        margin: 0 auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .illustration svg {
+        max-width: 440px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      header.container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      footer.container {
         flex-direction: column;
         align-items: flex-start;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pulse-dot, .card {
+      .sign-assembly {
         animation: none;
+      }
+      .cta-btn {
+        transition: none;
       }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="container">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M5 5h7a7 7 0 0 1 0 14H5V5Z" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="12" cy="12" r="2.2" fill="#fbbf24"/>
-        </svg>
-      </div>
-      <span class="brand-name">Depleasure</span>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Depleasure</span>
     </div>
-    <div class="status-pill">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      Under Development
-    </div>
+    <div class="status-tag">Live Soon</div>
   </header>
 
-  <main>
-    <section class="card" aria-labelledby="headline">
-      <div class="eyebrow">Launching Soon</div>
-      <h1 id="headline">We’re crafting something extraordinary.</h1>
-      <p class="lead">
-        This website is currently under active development. We’re refining the experience behind the scenes and will be live soon.
+  <main class="container">
+    <div class="copy">
+      <h1>Website</h1>
+      <div class="subtitle">under construction</div>
+      <p class="description">
+        We are preparing something amazing and exciting for you. Our team is actively building the new Depleasure experience and it will be live soon.
       </p>
-
-      <div class="stages" aria-label="Development progress">
-        <div class="stage done">
-          <div class="stage-top">
-            <span>Phase 01</span>
-            <span class="stage-state">Complete</span>
-          </div>
-          <div class="stage-label">Foundation &amp; Setup</div>
-        </div>
-        <div class="stage active">
-          <div class="stage-top">
-            <span>Phase 02</span>
-            <span class="stage-state">In Progress</span>
-          </div>
-          <div class="stage-label">Design &amp; Build</div>
-        </div>
-        <div class="stage pending">
-          <div class="stage-top">
-            <span>Phase 03</span>
-            <span class="stage-state">Upcoming</span>
-          </div>
-          <div class="stage-label">Public Launch</div>
-        </div>
+      <div class="actions">
+        <button type="button" class="cta-btn" id="notifyBtn">Stay Tuned</button>
       </div>
-    </section>
+      <div class="note-box" id="notifyMsg" role="status" aria-live="polite">
+        Thank you for visiting! Bookmark <strong>depleasure.in</strong> or <strong>depleasure.co.in</strong> and check back soon.
+      </div>
+    </div>
+
+    <div class="illustration" aria-hidden="true">
+      <svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Drop shadows -->
+          <filter id="signShadow" x="-15%" y="-15%" width="135%" height="145%">
+            <feDropShadow dx="6" dy="18" stdDeviation="14" flood-color="#4e3202" flood-opacity="0.45"/>
+          </filter>
+          <filter id="hatShadow" x="-20%" y="-20%" width="145%" height="150%">
+            <feDropShadow dx="-4" dy="14" stdDeviation="10" flood-color="#3a2402" flood-opacity="0.45"/>
+          </filter>
+          <filter id="pipeShadow" x="-15%" y="-20%" width="135%" height="160%">
+            <feDropShadow dx="4" dy="14" stdDeviation="9" flood-color="#432a02" flood-opacity="0.48"/>
+          </filter>
+
+          <!-- Rope/Cable gradient -->
+          <linearGradient id="cableGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4a4e54"/>
+            <stop offset="45%" stop-color="#c9ced6"/>
+            <stop offset="100%" stop-color="#3f4348"/>
+          </linearGradient>
+
+          <!-- Top pin radial -->
+          <radialGradient id="pinGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#e2e8f0"/>
+            <stop offset="40%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </radialGradient>
+
+          <!-- Sign bevel & body -->
+          <linearGradient id="signOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eab324"/>
+            <stop offset="50%" stop-color="#c4850d"/>
+            <stop offset="100%" stop-color="#8b5a04"/>
+          </linearGradient>
+          <linearGradient id="signFace" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#f7be2c"/>
+            <stop offset="55%" stop-color="#d89715"/>
+            <stop offset="100%" stop-color="#ad7107"/>
+          </linearGradient>
+
+          <!-- Hazard stripe pattern -->
+          <pattern id="hazardStripes" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+            <rect width="9" height="18" fill="#8b5906" fill-opacity="0.58"/>
+            <rect x="9" width="9" height="18" fill="transparent"/>
+          </pattern>
+
+          <!-- Brushed steel pipes -->
+          <linearGradient id="pipeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9ca3af"/>
+            <stop offset="28%" stop-color="#f1f5f9"/>
+            <stop offset="62%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="pipeFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a8b0bc"/>
+            <stop offset="30%" stop-color="#e2e8f0"/>
+            <stop offset="68%" stop-color="#8792a2"/>
+            <stop offset="100%" stop-color="#3f4856"/>
+          </linearGradient>
+          <radialGradient id="pipeHole" cx="45%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#1e242d"/>
+            <stop offset="75%" stop-color="#333c4a"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </radialGradient>
+
+          <!-- Glossy orange hard hat -->
+          <radialGradient id="hatShell" cx="38%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#ff9947"/>
+            <stop offset="38%" stop-color="#f25c19"/>
+            <stop offset="78%" stop-color="#c93a06"/>
+            <stop offset="100%" stop-color="#821f02"/>
+          </radialGradient>
+          <linearGradient id="hatRidge" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffb673"/>
+            <stop offset="50%" stop-color="#f4631e"/>
+            <stop offset="100%" stop-color="#a82c04"/>
+          </linearGradient>
+          <linearGradient id="hatBrim" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b53304"/>
+            <stop offset="40%" stop-color="#ff7733"/>
+            <stop offset="75%" stop-color="#e34d0d"/>
+            <stop offset="100%" stop-color="#8c2303"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ground ambient shadows -->
+        <ellipse cx="305" cy="368" rx="220" ry="22" fill="#4f3302" fill-opacity="0.32"/>
+
+        <!-- Hanging Sign Assembly -->
+        <g class="sign-assembly">
+          <!-- Shadow of cables -->
+          <path d="M310 50 L152 174" stroke="#4f3302" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+          <path d="M310 50 L470 154" stroke="#4f3302" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Braided cables -->
+          <path d="M310 44 L152 168" stroke="url(#cableGrad)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M310 44 L470 148" stroke="url(#cableGrad)" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Top mounting bolt/pin -->
+          <circle cx="312" cy="48" r="14" fill="#3a2402" fill-opacity="0.35"/>
+          <circle cx="310" cy="44" r="13" fill="url(#pinGrad)" stroke="#1e293b" stroke-width="1"/>
+          <circle cx="306" cy="40" r="3.5" fill="#ffffff" fill-opacity="0.55"/>
+
+          <!-- Tilted Sign Board -->
+          <g transform="rotate(-4.2 310 218)" filter="url(#signShadow)">
+            <!-- Outer metallic bevel -->
+            <rect x="92" y="138" width="436" height="172" rx="18" fill="url(#signOuter)"/>
+            <!-- Inner recessed sign face -->
+            <rect x="101" y="147" width="418" height="154" rx="12" fill="url(#signFace)" stroke="#7a4c03" stroke-opacity="0.38" stroke-width="1.5"/>
+
+            <!-- Top & Bottom Hazard Stripes -->
+            <rect x="122" y="160" width="376" height="12" rx="3" fill="url(#hazardStripes)"/>
+            <rect x="122" y="276" width="376" height="12" rx="3" fill="url(#hazardStripes)"/>
+
+            <!-- Cable eyelet rings -->
+            <circle cx="150" cy="166" r="8" fill="#4b3508" fill-opacity="0.45"/>
+            <circle cx="150" cy="165" r="6" fill="url(#pinGrad)"/>
+            <circle cx="470" cy="166" r="8" fill="#4b3508" fill-opacity="0.45"/>
+            <circle cx="470" cy="165" r="6" fill="url(#pinGrad)"/>
+
+            <!-- Sign Typography -->
+            <text x="310" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="2" fill="#17140f">UNDER</text>
+            <text x="310" y="256" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#1d1811">CONSTRUCTION</text>
+          </g>
+        </g>
+
+        <!-- Steel Pipes -->
+        <g filter="url(#pipeShadow)">
+          <!-- Back/Top Pipe -->
+          <g transform="rotate(6.5 290 318)">
+            <rect x="92" y="294" width="346" height="30" rx="15" fill="url(#pipeTop)"/>
+            <ellipse cx="436" cy="309" rx="10" ry="15" fill="#94a3b8"/>
+            <ellipse cx="436" cy="309" rx="7" ry="11.5" fill="url(#pipeHole)"/>
+          </g>
+
+          <!-- Front Pipe -->
+          <g transform="rotate(6.5 270 338)">
+            <rect x="76" y="316" width="356" height="32" rx="16" fill="url(#pipeFront)"/>
+            <ellipse cx="430" cy="332" rx="11" ry="16" fill="#cbd5e1"/>
+            <ellipse cx="430" cy="332" rx="7.5" ry="12" fill="url(#pipeHole)"/>
+          </g>
+        </g>
+
+        <!-- Glossy Orange Hard Hat -->
+        <g transform="translate(278, 224) rotate(8 100 72)" filter="url(#hatShadow)">
+          <!-- Dome shell -->
+          <path d="M 32 94 C 32 34, 68 12, 114 12 C 158 12, 192 38, 194 94 Z" fill="url(#hatShell)"/>
+
+          <!-- Specular highlight on dome -->
+          <ellipse cx="88" cy="44" rx="34" ry="16" transform="rotate(-18 88 44)" fill="#ffffff" fill-opacity="0.24"/>
+
+          <!-- Raised center rib / crown -->
+          <path d="M 98 13 C 108 10, 120 11, 128 16 C 142 30, 152 58, 154 88 L 122 88 C 118 56, 110 28, 98 13 Z" fill="url(#hatRidge)" opacity="0.92"/>
+          <path d="M 105 16 C 118 32, 126 58, 128 86" stroke="#ffd2a6" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- Front/outer rim & brim -->
+          <path d="M 18 98 C 20 84, 56 80, 114 82 C 170 84, 206 90, 210 100 C 212 108, 174 118, 114 116 C 52 114, 16 108, 18 98 Z" fill="url(#hatBrim)"/>
+          <path d="M 24 98 C 52 108, 172 112, 204 99" stroke="#ffb380" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+    </div>
   </main>
 
-  <footer>
+  <footer class="container">
     <div>&copy; <span id="year">2026</span> Depleasure. All rights reserved.</div>
-    <div class="domains" aria-label="Official domains">
-      <span class="domain-chip" data-domain="depleasure.in">depleasure.in</span>
-      <span class="domain-chip" data-domain="depleasure.co.in">depleasure.co.in</span>
+    <div class="domain-list" aria-label="Official domains">
+      <span class="domain-pill" data-domain="depleasure.in">depleasure.in</span>
+      <span class="domain-pill" data-domain="depleasure.co.in">depleasure.co.in</span>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const host = window.location.hostname.replace(/^www\./, "");
-    document.querySelectorAll(".domain-chip").forEach((el) => {
-      if (el.dataset.domain === host) el.classList.add("current");
+    document.querySelectorAll(".domain-pill").forEach((el) => {
+      if (el.dataset.domain === host) el.classList.add("active");
+    });
+
+    const btn = document.getElementById("notifyBtn");
+    const msg = document.getElementById("notifyMsg");
+    btn.addEventListener("click", () => {
+      msg.classList.toggle("visible");
     });
   </script>
 </body>
