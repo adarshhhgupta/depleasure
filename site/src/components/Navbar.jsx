@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { properties } from '../data/properties'
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <header className="header">
+      <div className="topbar">
+        <span>Book direct for the best available rate</span>
+        <Link to="/#contact">Contact us</Link>
+      </div>
+      <nav className="nav wrap" aria-label="Main navigation">
+        <Link to="/" className="brand" onClick={close}>
+          Depleasure
+          <small>Hotels &amp; Hospitality</small>
+        </Link>
+        <div className={`menu ${open ? 'open' : ''}`} id="primary-menu">
+          <Link to="/#about" onClick={close}>About</Link>
+          <div className="dd">
+            <Link to="/#properties" onClick={close}>Properties</Link>
+            <div className="dd-list">
+              {properties.map((p) => (
+                <Link key={p.slug} to={p.path} onClick={close}>
+                  {p.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link to="/#experiences" onClick={close}>Experiences</Link>
+          <Link to="/#culinary" onClick={close}>Dining</Link>
+          <Link to="/#events" onClick={close}>Events</Link>
+          <Link to="/#offers" onClick={close}>Offers</Link>
+          <Link to="/#gallery" onClick={close}>Gallery</Link>
+          <Link to="/#feedback" onClick={close}>Reviews</Link>
+          <Link to="/#contact" onClick={close}>Contact</Link>
+        </div>
+        <Link to="/#book" className="btn-outline nav-cta">Reserve</Link>
+        <button
+          type="button"
+          className="burger"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="primary-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? '✕' : '☰'}
+        </button>
+      </nav>
+    </header>
+  )
+}

@@ -1,0 +1,21 @@
+import { Link } from 'react-router-dom'
+import { eventTypes } from '../data/content'
+import useReveal from '../useReveal'
+export default function Events() {
+  const r = useReveal()
+  return (
+    <section className="band sand" id="events">
+      <div className="sec wrap">
+        <div className="split rv" ref={r}>
+          <div>
+            <p className="eyebrow">Events &amp; celebrations</p>
+            <h2>Occasions, <em>arranged</em> end to end.</h2>
+            <p className="muted">From small family gatherings to larger celebrations, our team plans space, food and stay together.</p>
+            <Link to="/#contact" className="btn" style={{ marginTop: 24 }}>Plan an event</Link>
+          </div>
+          <ul className="list">{eventTypes.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+  )
+}

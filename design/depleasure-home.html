@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Depleasure Hotels & Hospitality — Aqua Vista · Balukona · Norling</title>
+<meta name="description" content="Depleasure Hotels & Hospitality: Aqua Vista (New Digha), Balukona Beach Resort (Mandarmani) and Norling Retreat (Darjeeling)." />
+<meta name="theme-color" content="#b88115" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --gold:#b57f14; --gold-2:#e0a93a; --gold-3:#f7d27a;
+    --ink:#17140f; --ink-2:#2d261a; --paper:#fbf5e8; --night:#0d0b08;
+    --accent:#f7d27a;
+    --serif:"Fraunces", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--paper);background:var(--night);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- Scene canvas (fixed, reacts to property) ---------- */
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,transparent 40%,rgba(8,6,3,.7) 100%)}
+  main,header,footer{position:relative;z-index:2}
+
+  /* ---------- Nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,56px);transition:background .4s,backdrop-filter .4s}
+  nav.solid{background:rgba(13,11,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.35rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--gold-3),var(--gold),#7a4d05,var(--gold-3));box-shadow:0 0 22px rgba(247,210,122,.55)}
+  .links{display:flex;gap:28px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .links a{opacity:.8;transition:opacity .2s,color .2s}
+  .links a:hover{opacity:1;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(247,210,122,.6);background:linear-gradient(120deg,var(--gold-3),var(--gold-2));color:#1d1407;box-shadow:0 14px 36px rgba(224,169,58,.35);transition:transform .25s,box-shadow .25s;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(224,169,58,.5)}
+  .btn.ghost{background:transparent;color:var(--paper);box-shadow:none;border-color:rgba(251,245,232,.4)}
+  .menu-btn{display:none;background:none;border:0;color:var(--paper);font-size:1.6rem;cursor:pointer}
+  @media(max-width:900px){.links{display:none}.menu-btn{display:block}nav .btn{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:120px clamp(18px,5vw,80px) 60px;max-width:1500px;margin:0 auto}
+  .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--accent)}
+  h1{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(3.2rem,8vw,7.6rem);line-height:.9;letter-spacing:-.035em;margin:22px 0 26px}
+  h1 em{font-style:italic;font-weight:300;color:var(--gold-3)}
+  .lede{max-width:520px;font-size:1.06rem;line-height:1.7;color:rgba(251,245,232,.78)}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .scroll-cue{margin-top:56px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;opacity:.6;display:flex;align-items:center;gap:14px}
+  .scroll-cue span{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:drip 2s infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* 3D property "stage": cards that tilt with pointer */
+  .stage{perspective:1400px;height:min(640px,70vh);position:relative}
+  .card3d{position:absolute;inset:0;margin:auto;width:min(380px,82%);height:88%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s;cursor:pointer;border-radius:28px}
+  .card3d .face{position:absolute;inset:0;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.14);backface-visibility:hidden}
+  .card3d .face.back{transform:rotateY(180deg);background:#1a150d;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+  .card3d .bg{position:absolute;inset:0;transition:transform .9s}
+  .card3d .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.35),transparent 55%);mix-blend-mode:overlay;pointer-events:none}
+  .card3d .meta{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .card3d h3{font-family:var(--serif);font-size:2.1rem;font-weight:400;line-height:1}
+  .card3d p{font-size:.85rem;opacity:.8;margin-top:8px;letter-spacing:.04em}
+  .card3d .tag{position:absolute;top:24px;left:24px;font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(13,11,8,.5);border:1px solid rgba(247,210,122,.5)}
+  .card3d.is-active{z-index:5;transform:translateX(0) translateZ(0) rotateY(0)}
+  .card3d.is-left{transform:translateX(-46%) translateZ(-160px) rotateY(24deg);opacity:.55;z-index:2}
+  .card3d.is-right{transform:translateX(46%) translateZ(-160px) rotateY(-24deg);opacity:.55;z-index:2}
+  .card3d.is-flipped{transform:rotateY(180deg)}
+  .card3d.is-flipped .face.back{display:flex}
+  .stage-dots{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:9}
+  .stage-dots button{width:34px;height:4px;border-radius:4px;border:0;background:rgba(251,245,232,.3);cursor:pointer;transition:background .3s,width .3s}
+  .stage-dots button.on{background:var(--accent);width:56px}
+
+  /* per-property art (pure CSS gradients, no image dependencies) */
+  .art-digha{background:radial-gradient(circle at 70% 25%,#ffe9a8 0 6%,transparent 7%),linear-gradient(#2b4f6e 0%,#6d9bb4 38%,#f1d9a1 58%,#e7b56a 62%,#2e6d7d 63%,#14424f 100%)}
+  .art-mandarmani{background:radial-gradient(circle at 26% 22%,#fff1c2 0 5%,transparent 6%),linear-gradient(#1f3c5e 0%,#f2a46a 45%,#ffd38a 60%,#1f6f7a 61%,#0c3a45 100%)}
+  .art-darjeeling{background:radial-gradient(circle at 80% 18%,#fff5d8 0 4%,transparent 5%),linear-gradient(#1b2b3a 0%,#5f7c8a 45%,#c9d8cf 60%,#3f5b4a 70%,#14241b 100%)}
+  .card3d .art-digha,.card3d .art-mandarmani,.card3d .art-darjeeling{position:absolute;inset:0}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(80px,12vw,150px) clamp(18px,5vw,80px);max-width:1500px;margin:0 auto}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+  .sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em;max-width:720px}
+  .sec-head h2 em{color:var(--gold-3)}
+  .muted{color:rgba(251,245,232,.66);line-height:1.7}
+
+  /* Property switcher — drives scene + room cards */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .tab{padding:12px 20px;border-radius:999px;border:1px solid rgba(251,245,232,.25);background:transparent;color:var(--paper);font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+  .tab.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+  .prop-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;background:rgba(13,11,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(251,245,232,.12);border-radius:32px;padding:clamp(28px,4vw,56px)}
+  .prop-panel h3{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1}
+  .prop-panel .loc{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:12px 0 22px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .fact{padding:18px;border-radius:18px;background:rgba(251,245,232,.06);border:1px solid rgba(251,245,232,.1)}
+  .fact b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--gold-3)}
+  .fact span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:.78rem;padding:8px 14px;border-radius:999px;background:rgba(251,245,232,.08);border:1px solid rgba(251,245,232,.14)}
+  .prop-visual{height:460px;border-radius:24px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .prop-visual .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-100%);transition:transform 1.2s}
+  .prop-visual:hover .sheen{transform:translateX(100%)}
+  @media(max-width:900px){.prop-panel{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding-top:130px}.stage{height:460px}}
+
+  /* Rooms / experiences */
+  .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .room{position:relative;border-radius:26px;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transform-style:preserve-3d;transition:transform .4s;background:#1b160e;border:1px solid rgba(251,245,232,.1);cursor:default}
+  .room .pic{position:absolute;inset:0;opacity:.9;transition:transform .8s}
+  .room:hover .pic{transform:scale(1.08)}
+  .room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(8,6,3,.92))}
+  .room .txt{position:relative;z-index:2}
+  .room h4{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.05}
+  .room p{font-size:.9rem;line-height:1.6;color:rgba(251,245,232,.78);margin-top:10px}
+  .room .price{margin-top:16px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+
+  /* Marquee */
+  .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(251,245,232,.14);padding:24px 0;position:relative;z-index:2;background:rgba(13,11,8,.6)}
+  .marquee-track{display:inline-block;animation:slide 32s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(2rem,4vw,3.4rem);font-weight:300}
+  .marquee-track span{margin:0 34px}
+  .marquee-track span:nth-child(even){color:var(--gold-3)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* Amenities */
+  .amen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid rgba(251,245,232,.16)}
+  .amen div{padding:34px 22px 34px 0;border-bottom:1px solid rgba(251,245,232,.16)}
+  .amen b{font-family:var(--serif);font-size:1.5rem;font-weight:400;display:block;margin-bottom:8px}
+  .amen span{font-size:.9rem;color:rgba(251,245,232,.66);line-height:1.6}
+
+  /* Booking */
+  .booking{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:rgba(251,245,232,.05);border:1px solid rgba(251,245,232,.14);border-radius:28px;padding:clamp(24px,3vw,40px)}
+  label{display:flex;flex-direction:column;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  input,select,textarea{font:inherit;font-size:.98rem;letter-spacing:0;text-transform:none;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,245,232,.18);background:rgba(13,11,8,.6);color:var(--paper);outline:none;transition:border .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  select option{background:var(--night)}
+  .full{grid-column:1/-1}
+  form .btn{justify-content:center;width:100%}
+  .form-msg{grid-column:1/-1;font-size:.9rem;color:var(--accent);min-height:1.2em}
+  @media(max-width:900px){.booking{grid-template-columns:1fr}}
+  @media(max-width:560px){form{grid-template-columns:1fr}}
+
+  /* Contact / footer */
+  .contact-list{display:grid;gap:22px;margin-top:10px}
+  .contact-list div{border-top:1px solid rgba(251,245,232,.16);padding-top:18px}
+  .contact-list small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .contact-list p{margin-top:6px;font-size:1rem;line-height:1.6}
+  footer{padding:70px clamp(18px,5vw,80px) 40px;border-top:1px solid rgba(251,245,232,.12);max-width:1500px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:.85rem;color:rgba(251,245,232,.6)}
+  footer .big{font-family:var(--serif);font-size:clamp(2.6rem,6vw,5rem);font-weight:300;color:var(--paper);line-height:1}
+  footer .big em{color:var(--gold-3)}
+
+  /* Reveal on scroll */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="#top" class="logo"><i></i>Depleasure</a>
+  <div class="links">
+    <a href="#stays">Stays</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#experience">Experience</a>
+    <a href="#book">Book</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn" href="#book">Reserve</a>
+  <button class="menu-btn" aria-label="Menu">☰</button>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div>
+      <div class="eyebrow">Depleasure Hotels &amp; Hospitality</div>
+      <h1>Three coasts.<br/>One <em>pleasure.</em></h1>
+      <p class="lede">From the sunrise shore of New Digha to the mist of Darjeeling's hills, three hand-held stays run by one team. Pick a horizon, and we'll shape the rest.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#book">Check availability</a>
+        <a class="btn ghost" href="#stays">Explore the stays</a>
+      </div>
+      <div class="scroll-cue"><span></span>Scroll to step inside</div>
+    </div>
+
+    <!-- 3D property stage -->
+    <div class="stage" id="stage" aria-label="Our properties">
+      <div class="card3d is-active" data-i="0">
+        <div class="face front">
+          <div class="bg art-digha"></div>
+          <div class="glare"></div>
+          <span class="tag">Sea · Sunrise</span>
+          <div class="meta"><h3>Aqua Vista</h3><p>New Digha · B1 Sector, near Jahaj Bari</p></div>
+        </div>
+        <div class="face back"><p class="muted">Tap to flip — opens the stay details.</p></div>
+      </div>
+      <div class="card3d" data-i="1">
+        <div class="face front">
+          <div class="bg art-mandarmani"></div>
+          <div class="glare"></div>
+          <span class="tag">Beach · Sunset</span>
+          <div class="meta"><h3>Balukona Beach Resort</h3><p>Mandarmani</p></div>
+        </div>
+        <div class="face back"><p class="muted">Tap to flip — opens the stay details.</p></div>
+      </div>
+      <div class="card3d" data-i="2">
+        <div class="face front">
+          <div class="bg art-darjeeling"></div>
+          <div class="glare"></div>
+          <span class="tag">Hills · Mist</span>
+          <div class="meta"><h3>Norling Retreat</h3><p>Darjeeling · near Circuit House</p></div>
+        </div>
+        <div class="face back"><p class="muted">Tap to flip — opens the stay details.</p></div>
+      </div>
+      <div class="stage-dots" id="dots">
+        <button class="on" aria-label="Aqua Vista"></button>
+        <button aria-label="Balukona"></button>
+        <button aria-label="Norling"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Coastal calm</span><span>Sunrise on the Bay of Bengal</span><span>Sunset on the sand</span><span>Hill mist &amp; tea-garden air</span><span>Coastal calm</span><span>Sunrise on the Bay of Bengal</span><span>Sunset on the sand</span><span>Hill mist &amp; tea-garden air</span>
+    </div>
+  </div>
+
+  <!-- STAYS: property switcher -->
+  <section id="stays">
+    <div class="sec-head rv">
+      <h2>Three stays. <em>One</em> standard of care.</h2>
+      <p class="muted" style="max-width:360px">Choose a property to change the sky, the scene and the rooms you see below.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist" id="tabs">
+      <button class="tab on" data-p="digha" role="tab">Aqua Vista</button>
+      <button class="tab" data-p="mandarmani" role="tab">Balukona Beach Resort</button>
+      <button class="tab" data-p="darjeeling" role="tab">Norling Retreat</button>
+    </div>
+
+    <div class="prop-panel rv" id="panel">
+      <div>
+        <h3 id="pName">Aqua Vista</h3>
+        <div class="loc" id="pLoc">New Digha · B1 Sector · Near Jahaj Bari</div>
+        <p class="muted" id="pDesc"></p>
+        <div class="facts">
+          <div class="fact"><b id="f1"></b><span id="f1l"></span></div>
+          <div class="fact"><b id="f2"></b><span id="f2l"></span></div>
+          <div class="fact"><b id="f3"></b><span id="f3l"></span></div>
+        </div>
+        <div class="chips" id="pChips"></div>
+      </div>
+      <div class="prop-visual" id="pVisual"><div class="sheen"></div></div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms">
+    <div class="sec-head rv">
+      <h2>Rooms that <em>frame</em> the view.</h2>
+      <p class="muted" style="max-width:360px">Room categories shown for the property selected above. Final names, sizes and rates to be confirmed by the hotels.</p>
+    </div>
+    <div class="rooms" id="roomGrid"></div>
+  </section>
+
+  <!-- EXPERIENCE: amenities -->
+  <section id="experience">
+    <div class="sec-head rv">
+      <h2>Slow mornings, <em>long</em> evenings.</h2>
+    </div>
+    <div class="amen rv">
+      <div><b>Sea &amp; sky views</b><span>Rooms and terraces oriented to the horizon for sunrise and sunset.</span></div>
+      <div><b>Dining</b><span>Local flavours and in-house kitchens for every stay.</span></div>
+      <div><b>Wellness</b><span>Quiet corners for rest, massage and gentle movement.</span></div>
+      <div><b>Gatherings</b><span>Spaces for celebrations, retreats and family weekends.</span></div>
+      <div><b>Guided days</b><span>Local experiences curated by the concierge team.</span></div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book">
+    <div class="booking">
+      <div class="rv">
+        <div class="eyebrow">Reservations</div>
+        <h2 style="font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:18px 0 22px">Find your <em style="color:var(--gold-3)">horizon.</em></h2>
+        <p class="muted">Tell us where and when. Our team confirms availability and rates within a working day.</p>
+      </div>
+      <form id="bookForm" class="rv" novalidate>
+        <label>Property
+          <select id="bProp" name="property">
+            <option value="digha">Aqua Vista — New Digha</option>
+            <option value="mandarmani">Balukona Beach Resort — Mandarmani</option>
+            <option value="darjeeling">Norling Retreat — Darjeeling</option>
+          </select>
+        </label>
+        <label>Guests
+          <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+        </label>
+        <label>Check-in <input type="date" name="in" required /></label>
+        <label>Check-out <input type="date" name="out" required /></label>
+        <label class="full">Name <input type="text" name="name" placeholder="Your full name" required /></label>
+        <label class="full">Phone or email <input type="text" name="contact" placeholder="How should we reach you?" required /></label>
+        <label class="full">Note <textarea rows="3" name="note" placeholder="Celebration, anniversary, special requests…"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="booking">
+      <div class="rv">
+        <div class="eyebrow">Contact</div>
+        <h2 style="font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:18px 0 26px">Say hello to <em style="color:var(--gold-3)">Depleasure.</em></h2>
+        <div class="contact-list">
+          <div><small>Aqua Vista</small><p>New Digha, B1 Sector, near Jahaj Bari · East Midnapore, West Bengal</p></div>
+          <div><small>Balukona Beach Resort</small><p>Mandarmani, West Bengal</p></div>
+          <div><small>Norling Retreat</small><p>Darjeeling, near Circuit House · West Bengal</p></div>
+          <div><small>Online</small><p>depleasure.in · depleasure.co.in</p></div>
+        </div>
+      </div>
+      <div class="rv" style="align-self:center">
+        <p class="muted" style="font-size:1.1rem">Phone, WhatsApp and map links for each property will go here once confirmed by the hotels.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <div class="big">Depleasure<em>.</em></div>
+    <p style="margin-top:14px">Depleasure Hotels &amp; Hospitality · © <span id="yr"></span></p>
+  </div>
+  <div style="text-align:right">
+    <p>Aqua Vista · Balukona Beach Resort · Norling Retreat</p>
+    <p style="margin-top:8px">depleasure.in · depleasure.co.in</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Property data (from project brief) ---------- */
+const P = {
+  digha:{
+    name:"Aqua Vista", loc:"New Digha · B1 Sector · Near Jahaj Bari",
+    desc:"A bayfront stay built for sunrise. Wake to the first light over the water, then slow down with a sea breeze and a long lunch.",
+    facts:[["Sea","Bay view"],["Sunrise","Daily ritual"],["Quiet","Coast walks"]],
+    chips:["Sea-facing rooms","Sunrise terrace","In-house dining","Concierge"],
+    theme:{top:"#2b4f6e",mid:"#f1d9a1",low:"#14424f",accent:"#f7d27a",sun:true},
+    visual:"art-digha",
+    rooms:[["Bay Room","Sea-facing room with balcony and easy morning light.","Sea view"],["Sunrise Suite","Corner suite for the sunrise regulars.","Largest view"],["Family Room","Room layout for families and small groups.","Family"]]
+  },
+  mandarmani:{
+    name:"Balukona Beach Resort", loc:"Mandarmani · Beachfront",
+    desc:"Open sand, big skies and sunsets that stretch on. Balukona is the easy, sun-warmed escape for long beach days.",
+    facts:[["Beach","Direct access"],["Sunset","Golden hour"],["Easy","Weekend ready"]],
+    chips:["Beachfront","Sunset deck","Restaurant","Bonfire evenings"],
+    theme:{top:"#1f3c5e",mid:"#ffd38a",low:"#0c3a45",accent:"#ffd38a",sun:true},
+    visual:"art-mandarmani",
+    rooms:[["Beach Cottage","Ground-level cottage steps from the sand.","Beach access"],["Sunset Room","Balcony room tuned to the evening colours.","Sunset view"],["Group Villa","Shared space for friends and family gatherings.","Group stay"]]
+  },
+  darjeeling:{
+    name:"Norling Retreat", loc:"Darjeeling · near Circuit House",
+    desc:"A hillside retreat wrapped in mist and pine. Norling is for slow hours, warm rooms and the quiet of the Himalayan foothills.",
+    facts:[["Hills","Mist & pine"],["Quiet","Hill walks"],["Cosy","Fireside"]],
+    chips:["Mountain view","Fireside lounge","Hill walks","Hot-water rituals"],
+    theme:{top:"#1b2b3a",mid:"#c9d8cf",low:"#14241b",accent:"#c9d8cf",sun:false},
+    visual:"art-darjeeling",
+    rooms:[["Mist Room","Warm room with a view across the valley.","Valley view"],["Pine Suite","Bigger room for longer hill stays.","Suite"],["Fireside Cottage","Private cottage with a fireside corner.","Cottage"]]
+  }
+};
+
+let current = "digha";
+const $ = (s)=>document.querySelector(s);
+
+function renderProperty(key){
+  const p = P[key];
+  $("#pName").textContent = p.name;
+  $("#pLoc").textContent = p.loc;
+  $("#pDesc").textContent = p.desc;
+  [1,2,3].forEach(i=>{
+    $("#f"+i).textContent = p.facts[i-1][0];
+    $("#f"+i+"l").textContent = p.facts[i-1][1];
+  });
+  $("#pChips").innerHTML = p.chips.map(c=>`<span class="chip">${c}</span>`).join("");
+  $("#pVisual").className = "prop-visual " + p.visual;
+  $("#pVisual").insertAdjacentHTML("beforeend","");
+  $("#pVisual").innerHTML = '<div class="sheen"></div>';
+  $("#pVisual").className = "prop-visual " + p.visual;
+  $("#roomGrid").innerHTML = p.rooms.map((r,i)=>`
+    <article class="room" style="--d:${i}">
+      <div class="pic ${p.visual}"></div>
+      <div class="txt">
+        <h4>${r[0]}</h4>
+        <p>${r[1]}</p>
+        <div class="price">${r[2]}</div>
+      </div>
+    </article>`).join("");
+  $("#bProp").value = key;
+  current = key;
+  scene.target = p.theme;
+}
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  renderProperty(t.dataset.p);
+}));
+
+/* 3D stage: carousel + pointer tilt + flip */
+const cards=[...document.querySelectorAll(".card3d")];
+const dots=[...document.querySelectorAll("#dots button")];
+const keys=["digha","mandarmani","darjeeling"];
+let active=0;
+function setActive(i){
+  active=(i+cards.length)%cards.length;
+  cards.forEach((c,idx)=>{
+    c.classList.remove("is-active","is-left","is-right","is-flipped");
+    const d=(idx-active+cards.length)%cards.length;
+    if(d===0)c.classList.add("is-active");
+    else if(d===1)c.classList.add("is-right");
+    else c.classList.add("is-left");
+  });
+  dots.forEach((d,idx)=>d.classList.toggle("on",idx===active));
+  renderProperty(keys[active]);
+  document.querySelectorAll(".tab").forEach((t,idx)=>t.classList.toggle("on",idx===active));
+}
+dots.forEach((d,i)=>d.addEventListener("click",()=>setActive(i)));
+cards.forEach((c,i)=>{
+  c.addEventListener("click",()=>{
+    if(i!==active){setActive(i);return;}
+    c.classList.toggle("is-flipped");
+  });
+  c.addEventListener("mousemove",(e)=>{
+    if(!c.classList.contains("is-active")||c.classList.contains("is-flipped"))return;
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`translateZ(0) rotateX(${(-y*14).toFixed(2)}deg) rotateY(${(x*18).toFixed(2)}deg)`;
+    c.querySelector(".glare").style.setProperty("--gx",((x+.5)*100)+"%");
+    c.querySelector(".glare").style.setProperty("--gy",((y+.5)*100)+"%");
+  });
+  c.addEventListener("mouseleave",()=>{c.style.transform="";});
+});
+setInterval(()=>{ if(!document.hidden && !cards[active].matches(":hover")) setActive(active+1); },7000);
+
+/* Pointer tilt on property visual */
+const pv=$("#pVisual");
+pv.addEventListener("mousemove",(e)=>{
+  const r=pv.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  pv.style.transform=`rotateX(${(-y*10)}deg) rotateY(${(x*12)}deg)`;
+});
+pv.addEventListener("mouseleave",()=>pv.style.transform="");
+
+/* ---------- Scene canvas: sky, sea/mountains, drifting particles ---------- */
+const canvas=$("#scene"), ctx=canvas.getContext("2d");
+let W,H,DPR;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=canvas.width=innerWidth*DPR;H=canvas.height=innerHeight*DPR;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";}
+addEventListener("resize",resize);resize();
+
+const scene={
+  cur:{...P.digha.theme}, target:P.digha.theme,
+  particles:Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,s:Math.random()*.6+.2}))
+};
+function hexToRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function mix(a,b,t){const A=hexToRgb(a),B=hexToRgb(b);return"rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")";}
+function lerpHex(cur,target,t){return cur; }
+
+let tt=0;
+function frame(){
+  tt+=.004;
+  const tg=scene.target, c=scene.cur;
+  const k=.02;
+  // tween colour strings: store as hex-ish by keeping explicit rgb arrays
+  if(!scene.rgb){scene.rgb={}}
+  ["top","mid","low","accent"].forEach(key=>{
+    const tgt=hexToRgb(tg[key]);
+    const curArr=scene.rgb[key]||hexToRgb(c[key]);
+    scene.rgb[key]=curArr.map((v,i)=>v+(tgt[i]-v)*k);
+  });
+  const S=(key)=>"rgb("+scene.rgb[key].map(Math.round).join(",")+")";
+  const top=S("top"), mid=S("mid"), low=S("low"), acc=S("accent");
+
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,top);g.addColorStop(.55,mid);g.addColorStop(.62,low);g.addColorStop(1,low);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // sun / glow
+  const sx=W*(current==="mandarmani"?.26:current==="digha"?.7:.8), sy=H*(current==="darjeeling"?.18:.34);
+  const rg=ctx.createRadialGradient(sx,sy,0,sx,sy,H*.42);
+  rg.addColorStop(0,acc.replace("rgb","rgba").replace(")",",.55)"));rg.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+
+  // layered horizon waves (sea) or mountain ridges (hills)
+  const layers=current==="darjeeling"?4:4;
+  for(let L=0;L<layers;L++){
+    ctx.beginPath();
+    const base=H*(.58+L*.09);
+    for(let x=0;x<=W;x+=Math.max(10,W/120)){
+      let y;
+      if(current==="darjeeling"){
+        y=base-Math.sin(x*.004+L*1.7)*H*.07-Math.sin(x*.011+L)*H*.02;
+      }else{
+        y=base+Math.sin(x*.006+tt*6+L)*H*.008+Math.cos(x*.002-tt*3)*H*.006;
+      }
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+    ctx.fillStyle=`rgba(${[8,6,3].join(",")},${.14+L*.12})`;
+    ctx.fill();
+  }
+
+  // particles: sea sparkle or hill mist/drift
+  ctx.fillStyle=acc;
+  scene.particles.forEach(p=>{
+    p.y-= .0005*p.z*(current==="darjeeling"?0.4:0.9);
+    p.x+= (current==="darjeeling"?.00025:.00012)*p.z*(Math.sin(tt*2+p.s*9)+.5);
+    if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+    if(p.x>1.02)p.x=-.02;
+    const px=p.x*W, py=p.y*H, r=(current==="darjeeling"?30:6)*p.z*DPR*.5;
+    ctx.globalAlpha=.15+p.z*.35;
+    if(current==="darjeeling"){
+      const m=ctx.createRadialGradient(px,py,0,px,py,r*4);
+      m.addColorStop(0,"rgba(255,255,255,.35)");m.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle=m;ctx.beginPath();ctx.arc(px,py,r*4,0,7);ctx.fill();
+    }else{
+      ctx.beginPath();ctx.arc(px,py,Math.max(1,r*.6),0,7);ctx.fill();
+    }
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+// reset cur snapshot on init
+frame();
+
+/* Scroll reveal */
+const io=new IntersectionObserver((ents)=>ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* Nav solid on scroll */
+addEventListener("scroll",()=>{$("#nav").classList.toggle("solid",scrollY>60)},{passive:true});
+
+/* Booking */
+$("#bookForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const f=e.target;
+  const msg=$("#formMsg");
+  if(!f.in.value||!f.out.value||!f.name.value||!f.contact.value){
+    msg.textContent="Please add your dates, name and a way to reach you.";return;
+  }
+  if(f.out.value<=f.in.value){msg.textContent="Check-out must be after check-in.";return;}
+  msg.textContent="Thank you — we've noted your request for "+ P[f.property.value].name +". Our team will confirm shortly.";
+  f.reset();
+});
+
+$("#yr").textContent=new Date().getFullYear();
+renderProperty("digha");
+</script>
+</body>
+</html>
