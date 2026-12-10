@@ -11,6 +11,10 @@ export default function Hero() {
     const on = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          if (copy.current) { copy.current.style.transform = ''; copy.current.style.opacity = '' }
+          return
+        }
         const y = Math.min(window.scrollY, 700)
         if (copy.current) {
           copy.current.style.transform = `translateY(${y * 0.25}px)`

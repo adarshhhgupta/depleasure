@@ -1690,3 +1690,78 @@ html.menu-open body::after{opacity:1}
 
   .legal-page{padding-top:110px}
 }
+
+/* ==========================================================
+   MOBILE v2: booking sheet, bottom dock, cleaner header
+   ========================================================== */
+.book-trigger,.book-sheet,.mdock{display:none}
+.f-date{position:relative}
+.dateval{display:none}
+
+@media(max-width:700px){
+  /* header: lighter, bigger logo, booking lives in the dock instead */
+  .header,.header.scrolled{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.9)}
+  .nav{padding:6px 6px 6px 12px!important}
+  .brand-logo{height:40px;width:auto}
+  .nav-cta{display:none!important}
+  .burger{margin-left:auto}
+
+  /* hero: no shrink / parallax on phones, content sits low and calm */
+  .hero,.phero{clip-path:none}
+  .hero{min-height:92svh}
+  .hero-copy{padding-top:120px;padding-bottom:96px}
+  .hero .dots,.cue{display:none}
+
+  /* booking: compact pill under the hero */
+  .book-inline{display:none}
+  .bookbar{margin-top:-36px}
+  .book-trigger{display:flex;align-items:center;gap:12px;width:100%;padding:10px 10px 10px 20px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 22px 40px -20px rgba(15,20,17,.55);text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+  .bt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .bt-text b{font-size:.95rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt-text small{font-size:.8rem;color:var(--muted)}
+  .bt-go{flex-shrink:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#2e3d34,#1a241e)}
+
+  /* bottom sheet */
+  .book-sheet{display:block;position:fixed;inset:0;z-index:90;pointer-events:none}
+  .book-sheet.open{pointer-events:auto}
+  .bs-backdrop{position:absolute;inset:0;background:rgba(12,17,14,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s var(--ease)}
+  .book-sheet.open .bs-backdrop{opacity:1}
+  .bs-panel{position:absolute;left:0;right:0;bottom:0;max-height:88svh;overflow-y:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fbf8f2;box-shadow:0 -20px 60px -20px rgba(12,17,14,.5);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .book-sheet.open .bs-panel{transform:none}
+  .bs-grab{width:40px;height:5px;border-radius:3px;background:rgba(31,42,36,.2);margin:4px auto 10px}
+  .bs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .bs-head h3{font-size:1.35rem;letter-spacing:-.03em}
+  .bs-close{width:36px;height:36px;border-radius:50%;border:0;background:rgba(31,42,36,.07);color:var(--forest);font-size:.95rem;cursor:pointer}
+  .bs-panel form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bs-panel label{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(31,42,36,.1);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .bs-panel .f-dest,.bs-panel .f-guests{grid-column:1/-1}
+  .bs-panel select{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding:0;outline:0;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231f2a24' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") right center/10px no-repeat}
+  .bs-panel .dateval{display:block;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .bs-panel .dateval.empty{color:#9a9388}
+  .bs-panel .f-date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+  .bs-panel label:focus-within{border-color:var(--brass);box-shadow:0 0 0 3px rgba(166,124,61,.15)}
+  .bs-panel button[type=submit]{grid-column:1/-1;margin-top:6px;padding:16px;border:0;border-radius:16px;font:inherit;font-size:1rem;font-weight:600;color:var(--ivory);background:linear-gradient(180deg,#2e3d34,#1a241e);cursor:pointer}
+  .bs-panel .bookmsg{margin-top:12px;padding:0}
+  .bs-note{margin-top:10px;text-align:center;font-size:.8rem;color:var(--muted)}
+  html.sheet-open{overflow:hidden}
+
+  /* bottom action dock replaces the back-to-top bubble */
+  .to-top{display:none!important}
+  .mdock{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:6px;border-radius:22px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 18px 40px -18px rgba(15,20,17,.5);transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .mdock.show{transform:none}
+  html.menu-open .mdock,html.sheet-open .mdock{transform:translateY(130%)}
+  .md-ghost,.md-main{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;font:inherit;font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+  .md-ghost{padding:0 18px;color:var(--forest);background:rgba(31,42,36,.06)}
+  .md-main{border:0;color:var(--ivory);background:linear-gradient(180deg,#2e3d34,#1a241e);cursor:pointer}
+  .footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+
+  /* calmer spacing */
+  .statement{margin-top:0}
+  .statement-in{padding:12px 0 28px}
+}
+@media(max-width:700px){
+  .bookbar .book-trigger{margin:0;min-height:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);letter-spacing:0;text-transform:none;font-size:inherit;box-shadow:0 22px 40px -20px rgba(15,20,17,.55)}
+  .bookbar .book-trigger:hover{background:#fff}
+  .cform label{min-width:0}
+  .cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box}
+}
