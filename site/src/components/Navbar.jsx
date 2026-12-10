@@ -24,12 +24,21 @@ export default function Navbar() {
     const onKey = (e) => {
       if (e.key === 'Escape') setOpen(false)
     }
+    const onTapOutside = (e) => {
+      if (!e.target.closest('.header')) setOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onTapOutside)
+    document.documentElement.classList.add('menu-open')
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onTapOutside)
+      document.documentElement.classList.remove('menu-open')
+    }
   }, [open])
 
   return (
-    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`header ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="progress" style={{ transform: `scaleX(${prog})` }} />
       <div className="topbar">
         <span>Book direct for the best available rate</span>
@@ -62,8 +71,12 @@ export default function Navbar() {
           <Link to="/#gallery" onClick={close}>Gallery</Link>
           <Link to="/#feedback" onClick={close}>Reviews</Link>
           <Link to="/#contact" onClick={close}>Contact</Link>
+          <div className="menu-foot">
+            <Link to="/#book" className="btn" onClick={close}>Check availability</Link>
+            <p>Aqua Vista · Balukona · Norling</p>
+          </div>
         </div>
-        <Link to="/#book" className="btn-outline nav-cta">Reserve</Link>
+        <Link to="/#book" className="btn-outline nav-cta" onClick={close}>Reserve</Link>
         <button
           type="button"
           className="burger"
@@ -72,7 +85,7 @@ export default function Navbar() {
           aria-controls="primary-menu"
           onClick={() => setOpen(!open)}
         >
-          {open ? '✕' : '☰'}
+          <span /><span /><span />
         </button>
       </nav>
     </header>

@@ -33,6 +33,7 @@ export default function Properties() {
             </Link>
           ))}
         </div>
+        <p className="swipe-hint wrap" aria-hidden="true">Swipe to explore →</p>
         <p className="hs-hint wrap" aria-hidden="true">Keep scrolling to move through the stays →</p>
       </div>
     </section>

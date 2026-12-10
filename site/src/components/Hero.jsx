@@ -48,7 +48,7 @@ export default function Hero() {
         <p className="lead">
           Coastal stays in New Digha and Mandarmani, and a quiet hill retreat in Darjeeling.
         </p>
-        <div className="row">
+        <div className="row hero-actions">
           <Link to="/#properties" className="btn">Explore our stays</Link>
           <Link to="/#book" className="btn-ghost">Check availability</Link>
         </div>

@@ -85,7 +85,7 @@ export default function PropertyPage({ property: p }) {
             Rooms &amp; <em>suites</em>
           </h2>
         </div>
-        <div className="cards3 rv" ref={r2}>
+        <div className="cards3 snap rv" ref={r2}>
           {p.rooms.map(([n, d, rate], i) => (
             <article className="room" key={n}>
               <div className="rimg">
@@ -117,7 +117,7 @@ export default function PropertyPage({ property: p }) {
               Discover our <em>other stays.</em>
             </h2>
           </div>
-          <div className="cards3 two rv" ref={r3}>
+          <div className="cards3 two snap rv" ref={r3}>
             {others.map((o) => (
               <Link to={o.path} className="pcard" key={o.slug}>
                 <div className="pimg">

@@ -6,7 +6,7 @@ export default function Offers() {
   return (
     <section className="sec wrap" id="offers">
       <div className="head rv"><p className="eyebrow">Offers</p><h2>Reasons to <em>book direct.</em></h2></div>
-      <div className="cards3 rv" ref={r}>
+      <div className="cards3 snap rv" ref={r}>
         {offers.map(([t, d, tag]) => (
           <article className="offer" key={t}>
             <span className="tag">{tag}</span>
