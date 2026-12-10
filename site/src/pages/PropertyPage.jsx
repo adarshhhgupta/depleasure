@@ -79,7 +79,7 @@ export default function PropertyPage({ property: p }) {
       </section>
 
       <section className="sec wrap" style={{ paddingTop: 0 }}>
-        <div className="head">
+        <div className="head rv">
           <p className="eyebrow">Rooms</p>
           <h2>
             Rooms &amp; <em>suites</em>
@@ -111,7 +111,7 @@ export default function PropertyPage({ property: p }) {
 
       <section className="band sand">
         <div className="sec wrap">
-          <div className="head">
+          <div className="head rv">
             <p className="eyebrow">Also in the group</p>
             <h2>
               Discover our <em>other stays.</em>

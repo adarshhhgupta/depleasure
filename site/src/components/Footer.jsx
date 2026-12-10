@@ -6,10 +6,13 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap fgrid">
         <div>
-          <div className="brand">
-            Depleasure
-            <small>Hotels &amp; Hospitality</small>
-          </div>
+          <Link to="/" className="brand">
+            <img
+              src="/images/logo.png"
+              alt="De Pleasure Hotels & Hospitality"
+              className="brand-logo footer-logo"
+            />
+          </Link>
           <p>Three hotels across the coast and hills of West Bengal.</p>
         </div>
         <div>

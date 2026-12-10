@@ -5,7 +5,7 @@ export default function Offers() {
   const r = useReveal()
   return (
     <section className="sec wrap" id="offers">
-      <div className="head"><p className="eyebrow">Offers</p><h2>Reasons to <em>book direct.</em></h2></div>
+      <div className="head rv"><p className="eyebrow">Offers</p><h2>Reasons to <em>book direct.</em></h2></div>
       <div className="cards3 rv" ref={r}>
         {offers.map(([t, d, tag]) => (
           <article className="offer" key={t}>

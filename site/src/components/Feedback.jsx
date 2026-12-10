@@ -5,9 +5,9 @@ export default function Feedback() {
   const [i, setI] = useState(0)
 
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % reviews.length), 7000)
-    return () => clearInterval(t)
-  }, [])
+    const t = setTimeout(() => setI((n) => (n + 1) % reviews.length), 7000)
+    return () => clearTimeout(t)
+  }, [i])
 
   return (
     <section className="band" id="feedback">

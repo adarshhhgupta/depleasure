@@ -5,7 +5,7 @@ export default function Experiences() {
   return (
     <section className="band" id="experiences">
       <div className="sec wrap">
-        <div className="head"><p className="eyebrow">Experiences</p><h2>Unhurried days, <em>thoughtfully</em> arranged.</h2></div>
+        <div className="head rv"><p className="eyebrow">Experiences</p><h2>Unhurried days, <em>thoughtfully</em> arranged.</h2></div>
         <div className="cols4 rv" ref={r}>
           {experiences.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
         </div>

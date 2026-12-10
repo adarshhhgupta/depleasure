@@ -9,8 +9,8 @@
   --ink: #1e1d1a;
   --muted: #6e675b;
   --line: rgba(30, 29, 26, 0.14);
-  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {

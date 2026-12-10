@@ -5,6 +5,19 @@ import { properties } from '../data/properties'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [prog, setProg] = useState(0)
+
+  useEffect(() => {
+    const on = () => {
+      const h = document.documentElement
+      setScrolled(window.scrollY > 40)
+      setProg(h.scrollHeight - h.clientHeight > 0 ? window.scrollY / (h.scrollHeight - h.clientHeight) : 0)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -16,15 +29,19 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className="header">
+    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+      <div className="progress" style={{ transform: `scaleX(${prog})` }} />
       <div className="topbar">
         <span>Book direct for the best available rate</span>
         <Link to="/#contact">Contact us</Link>
       </div>
       <nav className="nav wrap" aria-label="Main navigation">
         <Link to="/" className="brand" onClick={close}>
-          Depleasure
-          <small>Hotels &amp; Hospitality</small>
+          <img
+            src="/images/logo.png"
+            alt="De Pleasure Hotels & Hospitality"
+            className="brand-logo"
+          />
         </Link>
         <div className={`menu ${open ? 'open' : ''}`} id="primary-menu">
           <Link to="/#about" onClick={close}>About</Link>

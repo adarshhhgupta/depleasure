@@ -27,7 +27,7 @@ export default function Gallery() {
 
   return (
     <section className="sec wrap" id="gallery" style={{ paddingTop: 0 }}>
-      <div className="head">
+      <div className="head rv">
         <p className="eyebrow">Gallery</p>
         <h2>
           A look <em>around.</em>
