@@ -1,16 +1,17 @@
 :root {
-  --forest: #1f2a24;
-  --forest-2: #2c3a32;
-  --ivory: #f6f1e7;
-  --paper: #fbf8f2;
-  --sand: #ebe3d3;
-  --brass: #a67c3d;
-  --brass-soft: #c9a666;
-  --ink: #1e1d1a;
-  --muted: #6e675b;
+  --forest: #5a3a0c;
+  --forest-2: #7a5016;
+  --ivory: #f6efe2;
+  --paper: #fffaf0;
+  --sand: #f8ecd4;
+  --brass: #c8821a;
+  --brass-soft: #e9a93a;
+  --ink: #3a2a14;
+  --muted: #85705a;
   --line: rgba(30, 29, 26, 0.14);
-  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Chonburi", Georgia, serif;
+  --script: "Damion", cursive;
+  --sans: "Kanit", system-ui, "Segoe UI", sans-serif;
 }
 
 * {

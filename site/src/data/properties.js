@@ -95,7 +95,16 @@ export const properties = [
 ]
 
 export const heroSlides = [
-  { src: pic('dp-hero-1', 1800, 1100), label: 'Aqua Vista, New Digha' },
-  { src: pic('dp-hero-2', 1800, 1100), label: 'Balukona Beach Resort, Mandarmani' },
-  { src: pic('dp-hero-3', 1800, 1100), label: 'Norling Retreat, Darjeeling' },
+  { src: '/images/hero/aqua-vista-exterior.webp', property: 'Aqua Vista', label: 'Hotel exterior, New Digha' },
+  { src: '/images/hero/norling-kanchenjunga.webp', property: 'Norling Retreat', label: 'Kanchenjunga view, Darjeeling' },
+  { src: '/images/hero/balukona-pool-night.webp', property: 'Balukona Beach Resort', label: 'Pool by night, Mandarmani' },
+  { src: '/images/hero/aqua-vista-pool.webp', property: 'Aqua Vista', label: 'Swimming pool' },
+  { src: '/images/hero/norling-restaurant.webp', property: 'Norling Retreat', label: 'Restaurant overlooking the valley' },
+  { src: '/images/hero/balukona-courtyard.webp', property: 'Balukona Beach Resort', label: 'Courtyard and pool deck' },
+  { src: '/images/hero/aqua-vista-lobby.webp', property: 'Aqua Vista', label: 'Lobby lounge' },
+  { src: '/images/hero/norling-reception.webp', property: 'Norling Retreat', label: 'Reception' },
+  { src: '/images/hero/balukona-restaurant.webp', property: 'Balukona Beach Resort', label: 'Restaurant' },
+  { src: '/images/hero/balukona-balcony-view.webp', property: 'Balukona Beach Resort', label: 'Balcony view' },
+  { src: '/images/hero/norling-lobby.webp', property: 'Norling Retreat', label: 'Lobby lounge' },
+  { src: '/images/hero/balukona-reception.webp', property: 'Balukona Beach Resort', label: 'Reception lounge' },
 ]
