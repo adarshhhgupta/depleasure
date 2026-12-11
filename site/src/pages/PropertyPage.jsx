@@ -1,14 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BookingBar from '../components/BookingBar'
 import useReveal from '../useReveal'
-import { properties } from '../data/properties'
+import { properties, roomPic } from '../data/properties'
 
 export default function PropertyPage({ property: p }) {
   const r1 = useReveal()
   const r2 = useReveal()
   const r3 = useReveal()
   const others = properties.filter((x) => x.slug !== p.slug)
+  const views = [...new Set(p.rooms.map((r) => r.view).filter(Boolean))]
+  const [view, setView] = useState('All')
+  useEffect(() => setView('All'), [p.slug])
+  const rooms = p.rooms.map((r, i) => ({ ...r, i })).filter((r) => view === 'All' || r.view === view)
 
   useEffect(() => {
     document.title = `${p.name}, ${p.place} — Depleasure Hotels & Hospitality`
@@ -82,26 +86,43 @@ export default function PropertyPage({ property: p }) {
         <div className="head rv">
           <p className="eyebrow">Rooms</p>
           <h2>
-            Rooms &amp; <em>suites</em>
+            {p.rooms.some((r) => /suite/i.test(r.name)) ? <>Rooms &amp; <em>suites</em></> : <>Our <em>rooms</em></>}
           </h2>
         </div>
+        {views.length > 1 && (
+          <div className="rfilter" role="group" aria-label="Filter rooms by view">
+            {['All', ...views].map((v) => (
+              <button key={v} type="button" className={view === v ? 'on' : ''} aria-pressed={view === v} onClick={() => setView(v)}>
+                {v}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="cards3 snap rv" ref={r2}>
-          {p.rooms.map(([n, d, rate], i) => (
-            <article className="room" key={n}>
+          {rooms.map((r) => (
+            <article className="room" key={r.i}>
               <div className="rimg">
                 <img
-                  src={p.images[i + 1]}
-                  alt={`${n} at ${p.name}`}
+                  src={roomPic(p.slug, r.i)}
+                  alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.style.visibility = 'hidden'
                   }}
                 />
+                {r.view && <span className="rview">{r.view}</span>}
               </div>
-              <h3>{n}</h3>
-              <p>{d}</p>
+              <h3>{r.name}</h3>
+              <p>{r.desc}</p>
+              {r.features?.length > 0 && (
+                <ul className="rfeat">
+                  {r.features.map((f) => <li key={f}>{f}</li>)}
+                </ul>
+              )}
               <div className="rmeta">
-                <span>{rate}</span>
+                <span>
+                  {r.numbers ? `${r.numbers.length} ${r.numbers.length === 1 ? 'room' : 'rooms'} · ` : ''}Rate on request
+                </span>
                 <Link to="#book">Reserve</Link>
               </div>
             </article>

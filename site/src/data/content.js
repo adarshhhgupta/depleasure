@@ -1,7 +1,12 @@
 import { pic } from './properties'
 
 // TODO: confirm with hotel — replace placeholder copy, WhatsApp number, offers, and reviews with verified client material.
-export const WHATSAPP_NUMBER = '' // TODO: confirm with hotel (digits only with country code, e.g. '9198XXXXXXXX')
+export const CONTACT_PHONES = [
+  { label: '+91 99334 37437', href: 'tel:+919933437437' },
+  { label: '+91 97342 13740', href: 'tel:+919734213740' },
+]
+export const CONTACT_EMAIL = 'depleasurehotel@gmail.com'
+export const WHATSAPP_NUMBER = '' // TODO: confirm with hotel (digits only with country code, e.g. '919933437437')
 
 export const diningImage = pic('dp-food', 900, 1000)
 

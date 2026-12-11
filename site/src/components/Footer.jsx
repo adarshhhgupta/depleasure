@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { properties } from '../data/properties'
+import { CONTACT_EMAIL, CONTACT_PHONES } from '../data/content'
 
 export default function Footer() {
   return (
@@ -33,8 +34,13 @@ export default function Footer() {
         <div>
           <h5>Contact</h5>
           <Link to="/#contact">Enquiries</Link>
-          <span>depleasure.in</span>
-          <span>depleasure.co.in</span>
+          {CONTACT_PHONES.map((phone) => (
+            <a key={phone.href} href={phone.href}>
+              {phone.label}
+            </a>
+          ))}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <span>depleasure.in · depleasure.co.in</span>
         </div>
       </div>
       <div className="wrap fcopy">

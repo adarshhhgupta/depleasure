@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { properties } from '../data/properties'
-import { WHATSAPP_NUMBER } from '../data/content'
+import { CONTACT_EMAIL, CONTACT_PHONES, WHATSAPP_NUMBER } from '../data/content'
 import useReveal from '../useReveal'
 
 export default function Contact() {
@@ -20,9 +20,9 @@ export default function Contact() {
       return
     }
 
-    // TODO: Connect enquiry form submission to email / WhatsApp / CRM endpoint.
+    // TODO: Connect enquiry form submission to backend email / CRM endpoint if needed.
     setIsError(false)
-    setMsg('Thank you. Your enquiry has been noted — direct form delivery will be connected once hotel contacts are confirmed.')
+    setMsg(`Thank you, ${name}. For immediate assistance, you can also email ${CONTACT_EMAIL} or call ${CONTACT_PHONES[0].label}.`)
     f.reset()
   }
 
@@ -42,9 +42,22 @@ export default function Contact() {
               </div>
             ))}
             <div>
-              <dt>Phone &amp; WhatsApp</dt>
-              <dd>To be added once confirmed</dd>
-              {WHATSAPP_NUMBER ? (
+              <dt>Phone</dt>
+              <dd className="addr-links">
+                {CONTACT_PHONES.map((phone, idx) => (
+                  <span key={phone.href}>
+                    {idx > 0 && ' · '}
+                    <a href={phone.href}>{phone.label}</a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd className="addr-links">
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </dd>
+              {WHATSAPP_NUMBER && (
                 <a
                   href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
@@ -54,8 +67,6 @@ export default function Contact() {
                 >
                   Message on WhatsApp
                 </a>
-              ) : (
-                <p className="wa-note">WhatsApp click-to-chat will activate once a number is confirmed.</p>
               )}
             </div>
           </dl>

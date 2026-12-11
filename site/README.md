@@ -1,12 +1,16 @@
 # Depleasure Hotels & Hospitality — Website (`site/`)
 
-Multi-property website for **De Pleasure Hotels & Hospitality** (**Depleasure**), serving `depleasure.in` and `depleasure.co.in` across three properties:
+- **Live Website:** [https://depleasure.in](https://depleasure.in) · [https://depleasure.co.in](https://depleasure.co.in)
+- **Cloudflare Workers URL:** [https://depleasure.adarshgupta9890.workers.dev](https://depleasure.adarshgupta9890.workers.dev)
+- **Reservations / Contact:** `+91 99334 37437` · `+91 97342 13740` · `depleasurehotel@gmail.com`
 
-- **Aqua Vista** — B1 Sector, near Jahaj Bari, New Digha, West Bengal (`/aqua-vista`)
-- **Balukona Beach Resort** — Mandarmani, West Bengal (`/balukona-beach-resort`)
-- **Norling Retreat** — 14/4 AJC Bose Road, Lal Kothi Road, near Circuit House, Darjeeling 734101 (`/norling-retreat`)
+Multi-property React 18 + Vite 5 website for **De Pleasure Hotels & Hospitality** (**Depleasure**), serving `depleasure.in` and `depleasure.co.in` across three properties:
 
-This app lives inside `site/` so the root `public/index.html` and root `wrangler.jsonc` serving the live "under development" page remain untouched.
+- **Aqua Vista** — B1 Sector, near Jahaj Bari, New Digha, West Bengal (`/aqua-vista`, 59 rooms across 6 categories)
+- **Balukona Beach Resort** — Mandarmani, West Bengal (`/balukona-beach-resort`, 8 rooms across 3 categories)
+- **Norling Retreat** — 14/4 AJC Bose Road, Lal Kothi Road, near Circuit House, Darjeeling 734101 (`/norling-retreat`, 6 categories)
+
+See the root [README.md](../README.md) for the full system, frontend, and deployment architecture diagrams.
 
 ## Commands
 

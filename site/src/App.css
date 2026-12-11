@@ -1036,6 +1036,18 @@ h3 em {
   margin-top: 2px;
 }
 
+.addr-links a {
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 124, 61, 0.4);
+  text-underline-offset: 4px;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+.addr-links a:hover {
+  color: var(--brass);
+  text-decoration-color: var(--brass);
+}
+
 .wa-note {
   margin-top: 6px;
   font-size: 0.85rem;
@@ -1044,8 +1056,21 @@ h3 em {
 
 .cform {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 22px 26px;
+  box-sizing: border-box;
+}
+
+.cform > * {
+  min-width: 0;
+}
+
+.cform input,
+.cform select,
+.cform textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .cform label {
@@ -1765,3 +1790,26 @@ html.menu-open body::after{opacity:1}
   .cform label{min-width:0}
   .cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box}
 }
+
+/* ===== room categories ===== */
+.rfilter{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 28px}
+.rfilter button{padding:9px 16px;border-radius:999px;border:1px solid rgba(31,42,36,.14);background:rgba(255,255,255,.55);font:inherit;font-size:.88rem;font-weight:500;color:var(--forest);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.rfilter button:hover{border-color:var(--forest)}
+.rfilter button.on{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.rimg{position:relative}
+.rview{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--forest);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9)}
+.room{display:flex;flex-direction:column}
+.room .rmeta{margin-top:auto}
+.room>p{margin-bottom:4px}
+.rfeat{display:flex;flex-wrap:wrap;gap:6px;padding:10px 26px 0}
+.rfeat li{font-size:.76rem;padding:4px 10px;border-radius:999px;background:rgba(166,124,61,.12);color:#7d5a26}
+.rmeta{margin-top:18px}
+.rmeta a{font-weight:600}
+@media(max-width:700px){
+  .rfilter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px calc(clamp(18px,4vw,56px) * -1) 18px;padding:0 clamp(18px,4vw,56px)}
+  .rfilter::-webkit-scrollbar{display:none}
+  .rfilter button{flex-shrink:0;white-space:nowrap}
+  .rfeat{padding:8px 20px 0}
+}
+@media(max-width:900px){.phero{background-size:cover;animation:none}}
+.rview{z-index:2}

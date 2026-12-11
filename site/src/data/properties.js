@@ -1,7 +1,11 @@
 // Sample placeholder photo helper: replace with real photos placed in site/public/images/
 export const pic = (seed, w = 1000, h = 1200) => `https://picsum.photos/seed/${seed}/${w}/${h}`
 
-// TODO: confirm with hotel — replace all placeholder room categories, highlights, facts, and images before launch.
+// Room categories and room numbers: confirmed by the client.
+// Room numbers are kept here for internal use (e.g. a future booking engine) and are not shown on the site.
+// TODO: confirm with hotel — remaining placeholder highlights, rates and images.
+export const roomPic = (slug, i) => pic(`dp-${slug}-room-${i}`, 900, 700)
+
 export const properties = [
   {
     slug: 'aqua-vista',
@@ -14,18 +18,22 @@ export const properties = [
     facts: [
       ['New Digha', 'B1 Sector'],
       ['Landmark', 'Near Jahaj Bari'],
-      ['Rooms & Facilities', 'To be confirmed'], // TODO: confirm with hotel
+      ['Rooms', '59 in 6 categories'],
     ],
     highlights: [
       'Coastal New Digha location',
       'Near Jahaj Bari',
-      'Family stays (to confirm)', // TODO: confirm with hotel
+      'Pool-view and city-view rooms',
+      'Suites and four-bed rooms',
       'Parking & dining (to confirm)', // TODO: confirm with hotel
     ],
     rooms: [
-      ['Standard Room', 'Comfortable coastal accommodation. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
-      ['Deluxe Room', 'Spacious layout for couples and solo guests. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
-      ['Family Room', 'Larger accommodation for families and groups. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
+      { name: 'Super Deluxe Room', view: 'City view', desc: 'Super deluxe room with a view over the city.', numbers: [110, 111, 112, 210, 211, 212, 310, 311, 312, 410, 411, 412] },
+      { name: 'Super Deluxe Room', view: 'Pool view', desc: 'Super deluxe room overlooking the pool.', numbers: [104, 105, 204, 205, 304, 305, 404, 405, 504, 505] },
+      { name: 'Suite', view: 'City view', desc: 'The hotel’s suites, facing the city.', numbers: [114, 214, 314, 414] },
+      { name: 'Super Deluxe Four-Bed Room', view: 'Pool view', desc: 'A four-bed super deluxe room overlooking the pool, made for families and groups.', features: ['Four beds'], numbers: [103, 203, 303, 403, 503] },
+      { name: 'Deluxe Room', view: 'Pool view', desc: 'Deluxe room overlooking the pool.', numbers: [102, 202, 302, 402, 502] },
+      { name: 'Deluxe Room', view: 'No view', desc: 'Deluxe room without an outside view.', numbers: [101, 106, 107, 108, 109, 201, 206, 207, 208, 209, 301, 306, 307, 308, 309, 401, 406, 407, 408, 409, 501, 506, 507] },
     ],
     images: [pic('dp-av-main'), pic('dp-av-2', 900, 700), pic('dp-av-3', 900, 700), pic('dp-av-4', 900, 700)],
   },
@@ -40,7 +48,7 @@ export const properties = [
     facts: [
       ['Location', 'Mandarmani'],
       ['Setting', 'Beach resort'],
-      ['Facilities', 'To be confirmed'], // TODO: confirm with hotel
+      ['Rooms', '8 in 3 categories'],
     ],
     highlights: [
       'Mandarmani coastal setting',
@@ -49,9 +57,9 @@ export const properties = [
       'Amenities (to confirm)', // TODO: confirm with hotel
     ],
     rooms: [
-      ['Resort Room', 'Calm coastal room layout. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
-      ['Sea-facing / Terrace Room', 'Category availability to be confirmed with the resort.', 'Rate on request'], // TODO: confirm with hotel
-      ['Family Suite', 'Extended room category for families and friends. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
+      { name: 'Super Deluxe Room', view: 'Balcony view in select rooms', desc: 'Super deluxe room. Two of these rooms have a balcony view.', features: ['Balcony view in 2 rooms'], numbers: [1006, 1007, 1008, 1010, 1011, 1012] },
+      { name: 'Quad Room', view: '', desc: 'A room for four guests.', features: ['Sleeps four'], numbers: [1016] },
+      { name: 'Family Room', view: '', desc: 'A room set up for families.', numbers: [1015] },
     ],
     images: [pic('dp-bk-main'), pic('dp-bk-2', 900, 700), pic('dp-bk-3', 900, 700), pic('dp-bk-4', 900, 700)],
   },
@@ -66,18 +74,21 @@ export const properties = [
     facts: [
       ['Darjeeling', '734101'],
       ['Landmark', 'Near Circuit House'],
-      ['Rooms & Facilities', 'To be confirmed'], // TODO: confirm with hotel
+      ['Rooms', '6 categories'],
     ],
     highlights: [
       'Lal Kothi Road address',
       'Near Circuit House',
-      'Hill hotel stay',
+      'Kanchenjunga-view rooms',
       'Parking & desk hours (to confirm)', // TODO: confirm with hotel
     ],
     rooms: [
-      ['Hill Room', 'Comfortable stay tailored for the Darjeeling climate. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
-      ['Premier Room', 'Additional space and seating. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
-      ['Retreat Suite', 'Largest accommodation category. Details to be confirmed.', 'Rate on request'], // TODO: confirm with hotel
+      { name: 'Deluxe Room', view: 'No view', desc: 'Deluxe room without an outside view.' },
+      { name: 'Super Deluxe Room with Bathtub', view: 'Common-area view', desc: 'Super deluxe room with a bathtub, looking onto the common area.', features: ['Bathtub'] },
+      { name: 'Super Deluxe Room', view: 'Kanchenjunga view', desc: 'Super deluxe room with a view of Kanchenjunga.' },
+      { name: 'Premium Room', view: 'Kanchenjunga view', desc: 'Premium room with Kanchenjunga views on one side.', features: ['View on one side'] },
+      { name: 'Family Room', view: 'Kanchenjunga view', desc: 'A room for families, with a view of Kanchenjunga.' },
+      { name: 'Attic Room', view: 'Kanchenjunga view', desc: 'A room under the roof, with a view of Kanchenjunga.', features: ['Attic'] },
     ],
     images: [pic('dp-nr-main'), pic('dp-nr-2', 900, 700), pic('dp-nr-3', 900, 700), pic('dp-nr-4', 900, 700)],
   },
