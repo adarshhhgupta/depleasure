@@ -1,0 +1,8 @@
+# Raw client photos (optimized copies live in site/public/images)
+/PICTURES/
+
+# Leftover files awaiting deletion
+/_to_delete/
+
+# Wrangler local cache (contains account details)
+.wrangler/
