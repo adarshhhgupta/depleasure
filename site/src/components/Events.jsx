@@ -1,3 +1,4 @@
+import Img from './Img'
 import { Link } from 'react-router-dom'
 import { eventTypes } from '../data/content'
 import useReveal from '../useReveal'
@@ -14,7 +15,7 @@ export default function Events() {
             <Link to="/#contact" className="btn" style={{ marginTop: 24 }}>Plan an event</Link>
           </div>
           <div>
-            <div className="figure evfig"><img src="/images/p/aqua-vista/conference-02.webp" alt="Conference hall at Aqua Vista" loading="lazy" /><span className="figure-cap">Aqua Vista · Conference hall</span></div>
+            <div className="figure evfig"><Img src="/images/p/aqua-vista/conference-02.webp" sizes="(max-width: 960px) 100vw, 720px" alt="Conference hall at Aqua Vista" /><span className="figure-cap">Aqua Vista · Conference hall</span></div>
             <ul className="list">{eventTypes.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
           </div>
         </div>

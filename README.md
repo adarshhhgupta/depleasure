@@ -162,6 +162,12 @@ npx wrangler deploy # deploy site/dist/ to Cloudflare Workers (depleasure.in & d
 
 *(First time on a new machine, run `npx wrangler login` once before `npx wrangler deploy`.)*
 
+### Adding or replacing photos
+
+The site serves several sizes of every photo. After changing anything in `site/public/images/`, run `python scripts/images.py` from `site/` (needs Pillow) to rebuild the sizes and `src/data/imageMeta.js`. New property photos also need an 800px thumbnail in the `t/` folder and an entry in `src/data/photos.js`.
+
+Browsers keep images for 7 days (`site/public/_headers`), so give a replacement photo a new file name if it must appear immediately.
+
 ## Remaining Client Items (`// TODO: confirm with hotel`)
 
 - Replace placeholder `picsum.photos` images with real property photographs in `site/public/images/`.

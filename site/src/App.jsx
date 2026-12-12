@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { startScroll, refreshScroll } from './scroll'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -20,47 +21,34 @@ export default function App() {
     const t = setTimeout(() => document.querySelectorAll('.rv:not(.in)').forEach((el) => io.observe(el)), 60)
     return () => { clearTimeout(t); io.disconnect() }
   }, [pathname])
-  // Scroll engine: writes --p (0..1) on scroll-driven elements every frame.
-  useEffect(() => {
-    let raf = 0
-    const tick = () => {
-      raf = 0
-      const vh = window.innerHeight
-      document.querySelectorAll('[data-scroll], .hero, .phero, .band, .figure').forEach((el) => {
-        const r = el.getBoundingClientRect()
-        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return
-        const mode = el.dataset.scroll || (el.matches('.hero, .phero') ? 'exit' : 'view')
-        let p
-        if (mode === 'exit') p = -r.top / r.height
-        else if (mode === 'sticky') p = -r.top / Math.max(1, r.height - vh)
-        else p = (vh - r.top) / (vh + r.height)
-        el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4))
-      })
-    }
-    const req = () => { if (!raf) raf = requestAnimationFrame(tick) }
-    const t = setTimeout(tick, 80)
-    window.addEventListener('scroll', req, { passive: true })
-    window.addEventListener('resize', req)
-    return () => { clearTimeout(t); cancelAnimationFrame(raf); window.removeEventListener('scroll', req); window.removeEventListener('resize', req) }
-  }, [pathname])
+  useEffect(() => startScroll(), [])
+  useEffect(() => refreshScroll(), [pathname])
 
   // Liquid-glass highlight that follows the pointer.
   useEffect(() => {
     const GLASS = '.header, .bookbar form, .pcard .pbody, .room, .offer, .cols4 > div, .cform, .btn-ghost, .nav-cta, .to-top, .legal-box'
-    const on = (e) => {
-      const el = e.target.closest?.(GLASS)
+    let raf = 0
+    let last = null
+    const paint = () => {
+      raf = 0
+      const el = last.target.closest?.(GLASS)
       if (!el) return
       const r = el.getBoundingClientRect()
-      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
-      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+      el.style.setProperty('--mx', `${((last.clientX - r.left) / r.width) * 100}%`)
+      el.style.setProperty('--my', `${((last.clientY - r.top) / r.height) * 100}%`)
+    }
+    const on = (e) => {
+      if (e.pointerType !== 'mouse') return
+      last = e
+      if (!raf) raf = requestAnimationFrame(paint)
     }
     window.addEventListener('pointermove', on, { passive: true })
-    return () => window.removeEventListener('pointermove', on)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', on) }
   }, [])
 
   return (
     <>
-      <div className="ambient" aria-hidden="true"><i /><i /><i /></div>
+      <div className="ambient" aria-hidden="true" />
       <Navbar />
       <main key={pathname} className="page">
         <Routes>

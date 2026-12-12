@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BookingBar from '../components/BookingBar'
+import Img, { HeroImg, blurOf, tone } from '../components/Img'
+import { scrollTo } from '../scroll'
 import useReveal from '../useReveal'
 import { properties, roomPic } from '../data/properties'
 import { photos, tours } from '../data/photos'
@@ -61,7 +63,8 @@ export default function PropertyPage({ property: p }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="phero" style={{ backgroundImage: `url(${p.images[0]})` }}>
+      <section className="phero" style={{ backgroundImage: `url(${blurOf(p.images[0])})` }}>
+        <div className="phero-img"><HeroImg src={p.images[0]} alt={`${p.name}, ${p.place}`} priority /></div>
         <div className="hero-shade" />
         <div className="wrap hero-copy">
           <p className="kicker">{p.place}</p>
@@ -116,14 +119,11 @@ export default function PropertyPage({ property: p }) {
         <div className="cards3 snap rv" ref={r2}>
           {rooms.map((r) => (
             <article className="room" key={r.i}>
-              <div className="rimg">
-                <img
+              <div className="rimg" style={tone(roomPic(p.slug, r, r.i))}>
+                <Img
+                  sizes="(max-width: 700px) 82vw, (max-width: 960px) 92vw, 410px"
                   src={roomPic(p.slug, r, r.i)}
                   alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = 'hidden'
-                  }}
                 />
                 {r.view && <span className="rview">{r.view}</span>}
               </div>
@@ -153,7 +153,8 @@ export default function PropertyPage({ property: p }) {
 
 
       {tour.length > 0 && (
-        <section className="tourfeat" style={{ '--bg': `url(${tour[0].scenes[0]})` }}>
+        <section className="tourfeat">
+          <div className="tourfeat-bg"><Img src={tour[0].scenes[0]} sizes="(max-width: 700px) 100vw, 120vw" alt="" /></div>
           <div className="wrap tourfeat-in">
             <div>
               <p className="eyebrow">Virtual room tour</p>
@@ -164,7 +165,7 @@ export default function PropertyPage({ property: p }) {
             <div className="tourfeat-rooms">
               {tour.map((t) => (
                 <button type="button" key={t.name} onClick={() => openTour(p.slug, t.name)}>
-                  <img src={t.scenes[0].replace(`/images/p/${p.slug}/`, `/images/p/${p.slug}/t/`)} alt="" loading="lazy" />
+                  <Img src={t.scenes[0]} sizes="(max-width: 700px) 45vw, 220px" alt="" />
                   <span><b>{t.name}</b><small>{t.scenes.length} view{t.scenes.length > 1 ? 's' : ''}</small></span>
                 </button>
               ))}
@@ -181,8 +182,8 @@ export default function PropertyPage({ property: p }) {
           </div>
           <div className="spaces">
             {spaces.map(({ c, list }, k) => (
-              <button type="button" key={c} className={`space s${k}`} style={k === spaces.length - 1 && (spaces.length + 3) % 4 ? { gridColumn: `span ${5 - ((spaces.length + 3) % 4)}` } : undefined} onClick={() => { setGcat(c); document.getElementById('pgallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
-                <img src={list[0].thumb} alt={`${c} at ${p.name}`} loading="lazy" />
+              <button type="button" key={c} className={`space s${k}`} style={k === spaces.length - 1 && (spaces.length + 3) % 4 ? { gridColumn: `span ${5 - ((spaces.length + 3) % 4)}` } : undefined} onClick={() => { setGcat(c); scrollTo(document.getElementById('pgallery')) }}>
+                <Img src={list[0].src} sizes={k === 0 ? '(max-width: 900px) 92vw, 650px' : '(max-width: 900px) 46vw, 480px'} alt={`${c} at ${p.name}`} />
                 <span><b>{SPACE_NOTE[c] || c}</b><small>{list.length} photo{list.length > 1 ? 's' : ''} →</small></span>
               </button>
             ))}
@@ -211,14 +212,11 @@ export default function PropertyPage({ property: p }) {
           <div className="cards3 two snap rv" ref={r3}>
             {others.map((o) => (
               <Link to={o.path} className="pcard" key={o.slug}>
-                <div className="pimg">
-                  <img
+                <div className="pimg" style={tone(o.images[0])}>
+                  <Img
+                    sizes="(max-width: 700px) 82vw, (max-width: 960px) 92vw, 640px"
                     src={o.images[0]}
                     alt={`${o.name} in ${o.place}`}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.visibility = 'hidden'
-                    }}
                   />
                 </div>
                 <div className="pbody">

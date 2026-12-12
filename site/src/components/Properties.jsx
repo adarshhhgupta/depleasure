@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Img, { tone } from './Img'
 import { properties } from '../data/properties'
 
 export default function Properties() {
@@ -14,14 +15,11 @@ export default function Properties() {
         <div className="hs-track">
           {properties.map((p, i) => (
             <Link to={p.path} className="pcard" key={p.slug}>
-              <div className="pimg">
-                <img
+              <div className="pimg" style={tone(p.images[0])}>
+                <Img
                   src={p.images[0]}
+                  sizes="(max-width: 700px) 84vw, (max-width: 900px) 92vw, 820px"
                   alt={`${p.name} in ${p.place}`}
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = 'hidden'
-                  }}
                 />
               </div>
               <div className="pbody">

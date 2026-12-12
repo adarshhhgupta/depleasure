@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { onScroll } from '../scroll'
 import { properties } from '../data/properties'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
   const [scrolled, setScrolled] = useState(false)
-  const [prog, setProg] = useState(0)
+  const bar = useRef(null)
 
-  useEffect(() => {
-    const on = () => {
-      const h = document.documentElement
-      setScrolled(window.scrollY > 40)
-      setProg(h.scrollHeight - h.clientHeight > 0 ? window.scrollY / (h.scrollHeight - h.clientHeight) : 0)
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
+  useEffect(() => onScroll((y, max) => {
+    setScrolled(y > 40)
+    if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`
+  }), [])
 
   useEffect(() => {
     if (!open) return
@@ -39,7 +34,7 @@ export default function Navbar() {
 
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="progress" style={{ transform: `scaleX(${prog})` }} />
+      <div className="progress" ref={bar} />
       <div className="topbar">
         <span>Book direct for the best available rate</span>
         <Link to="/#contact">Contact us</Link>
@@ -47,12 +42,14 @@ export default function Navbar() {
       <nav className="nav wrap" aria-label="Main navigation">
         <Link to="/" className="brand" onClick={close}>
           <img
-            src="/images/logo.png"
+            src="/images/logo.webp"
+            width="320"
+            height="192"
             alt="De Pleasure Hotels & Hospitality"
             className="brand-logo"
           />
         </Link>
-        <div className={`menu ${open ? 'open' : ''}`} id="primary-menu">
+        <div className={`menu ${open ? 'open' : ''}`} id="primary-menu" data-lenis-prevent>
           <Link to="/#about" onClick={close}>About</Link>
           <div className="dd">
             <Link to="/#properties" onClick={close}>Properties</Link>

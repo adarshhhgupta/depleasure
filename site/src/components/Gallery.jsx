@@ -10,8 +10,7 @@ const PICKS = {
   'norling-retreat': ['facade-01', 'dining-01', 'rooms-12', 'lounge-05', 'reception-01', 'rooms-05', 'dining-02', 'rooms-14', 'facade-03'],
 }
 
-export default function Gallery() {
-  const r = useReveal()
+function pick() {
   const items = []
   const lists = properties.map((p) => PICKS[p.slug].map((n) => {
     const ph = (photos[p.slug] || []).find((x) => x.src.endsWith(`/${n}.webp`))
@@ -19,6 +18,12 @@ export default function Gallery() {
   }).filter(Boolean))
   // interleave so the grid mixes properties
   for (let i = 0; i < 12; i++) lists.forEach((l) => l[i] && items.push(l[i]))
+  return items
+}
+const items = pick()
+
+export default function Gallery() {
+  const r = useReveal()
   return (
     <section className="sec wrap" id="gallery" style={{ paddingTop: 0 }}>
       <div className="head rv" ref={r}>

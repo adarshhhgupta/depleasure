@@ -1,3 +1,4 @@
+import Img from './Img'
 import { diningImage, dishes, dishPhotos } from '../data/content'
 import useReveal from '../useReveal'
 
@@ -7,13 +8,10 @@ export default function Culinary() {
     <section className="sec wrap" id="culinary">
       <div className="split rv" ref={r}>
         <div className="figure">
-          <img
+          <Img
             src={diningImage}
+            sizes="(max-width: 960px) 110vw, 720px"
             alt="Regional dining table at Depleasure"
-            loading="lazy"
-            onError={(e) => {
-              e.currentTarget.style.visibility = 'hidden'
-            }}
           />
           <span className="figure-cap">Aqua Vista · Restaurant</span>
         </div>
@@ -34,7 +32,7 @@ export default function Culinary() {
             ))}
           </ul>
           <div className="dishes">
-            {dishPhotos.map((d) => <img key={d} src={d} alt="A dish from our kitchens" loading="lazy" />)}
+            {dishPhotos.map((d) => <Img key={d} src={d} sizes="(max-width: 960px) 30vw, 190px" alt="A dish from our kitchens" />)}
           </div>
         </div>
       </div>

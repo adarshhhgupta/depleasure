@@ -9,7 +9,10 @@ export default function Footer() {
         <div>
           <Link to="/" className="brand">
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
+              width="320"
+              height="192"
+              loading="lazy"
               alt="De Pleasure Hotels & Hospitality"
               className="brand-logo footer-logo"
             />

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { tours } from '../data/photos'
+import { preload, srcSet } from './Img'
+
+const SIZES = '(max-width: 700px) 100vw, 124vw'
 
 // Immersive room-by-room photo tour.
 // Open from anywhere with: window.dispatchEvent(new CustomEvent('open-tour', { detail: { slug, room } }))
@@ -75,7 +78,7 @@ export default function RoomTour({ slug, propertyName }) {
   useEffect(() => {
     if (!open || !room) return
     const n = room.scenes[si + 1] || rooms[(ri + 1) % rooms.length]?.scenes[0]
-    if (n) { const im = new Image(); im.src = n }
+    if (n) preload(n, SIZES)
   }, [open, room, rooms, ri, si])
 
   // drag / pointer to look around
@@ -109,15 +112,16 @@ export default function RoomTour({ slug, propertyName }) {
     '--tx': `${-pan.x * 3}%`, '--ty': `${-pan.y * 2}%`, '--ox': `${50 + pan.x * 50}%`, '--oy': `${50 + pan.y * 40}%`,
     '--ry': `${pan.x * 7}deg`, '--rx': `${-pan.y * 4}deg`,
   }
+  const thumb = (s) => s.replace(`/images/p/${slug}/`, `/images/p/${slug}/t/`)
   const total = rooms.reduce((a, r) => a + r.scenes.length, 0)
   const pos = rooms.slice(0, ri).reduce((a, r) => a + r.scenes.length, 0) + si + 1
 
   return createPortal(
-    <div className="tour" role="dialog" aria-modal="true" aria-label={`${propertyName} room tour`}>
+    <div className="tour" data-lenis-prevent role="dialog" aria-modal="true" aria-label={`${propertyName} room tour`}>
       <div className="tour-stage" ref={stage} style={style}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => { drag.current = null }}>
-        {prev && <img key={'p' + prev} className="tour-img out" src={prev} alt="" draggable="false" />}
-        <img key={scene} className={`tour-img in ${playing ? 'drift' : ''}`} src={scene} alt={`${room.name}, view ${si + 1}`} draggable="false" />
+        {prev && <img key={'p' + prev} className="tour-img out" src={prev} srcSet={srcSet(prev)} sizes={SIZES} alt="" draggable="false" />}
+        <img key={scene} className={`tour-img in ${playing ? 'drift' : ''}`} src={scene} srcSet={srcSet(scene)} sizes={SIZES} style={{ background: `url(${thumb(scene)}) center/cover` }} alt={`${room.name}, view ${si + 1}`} draggable="false" />
         <div className="tour-vignette" />
         <button type="button" className="tour-hot" onClick={(e) => { e.stopPropagation(); setPlaying(false); go(1) }} onPointerDown={(e) => e.stopPropagation()}
           aria-label="Walk to the next view">
@@ -146,7 +150,7 @@ export default function RoomTour({ slug, propertyName }) {
         <div className="tour-scenes" aria-label="Views in this room">
           {room.scenes.map((s, k) => (
             <button type="button" key={s} className={k === si ? 'on' : ''} onClick={() => { setPlaying(false); pickScene(k) }} aria-label={`View ${k + 1}`}>
-              <img src={s.replace(`/images/p/${slug}/`, `/images/p/${slug}/t/`)} alt="" loading="lazy" />
+              <img src={thumb(s)} alt="" loading="lazy" />
             </button>
           ))}
         </div>

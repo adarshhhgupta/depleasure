@@ -8,9 +8,20 @@
     <title>Depleasure Hotels & Hospitality</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Damion&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/chonburi-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/kanit-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Start the page's main photo before the app loads. Keep in step with HeroImg in src/components/Img.jsx.
+      (function () {
+        var b = { '/': '/images/hero/h/aqua-vista-exterior', '/aqua-vista': '/images/p/aqua-vista/h/facade-01', '/balukona-beach-resort': '/images/p/balukona-beach-resort/h/facade-03', '/norling-retreat': '/images/p/norling-retreat/h/facade-01' }[location.pathname.replace(/(.)\/$/, '$1')]
+        if (!b) return
+        var l = document.createElement('link')
+        l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high')
+        if (matchMedia('(max-width: 700px)').matches) l.href = b + '-p.webp'
+        else { l.setAttribute('imagesizes', 'max(100vw, 152vh)'); l.setAttribute('imagesrcset', [960, 1440, 1920].map(function (w) { return b + '-' + w + '.webp ' + w + 'w' }).join(', ')) }
+        document.head.appendChild(l)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

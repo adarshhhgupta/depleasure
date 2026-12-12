@@ -1,17 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { scrollTo } from '../scroll'
 
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const at = useRef(null)
   const [show, setShow] = useState(false)
 
+  // `key` changes on every click, so choosing the same menu link again still scrolls.
   useEffect(() => {
+    const samePage = at.current === pathname
+    at.current = pathname
     if (hash) {
-      const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 80)
+      const t = setTimeout(() => { const el = document.getElementById(hash.slice(1)); if (el) scrollTo(el) }, 80)
       return () => clearTimeout(t)
     }
-    window.scrollTo(0, 0)
-  }, [pathname, hash])
+    scrollTo(0, { instant: !samePage })
+  }, [pathname, hash, key])
 
   useEffect(() => {
     const on = () => setShow(window.scrollY > 700)
@@ -20,6 +25,6 @@ export default function ScrollToTop() {
   }, [])
 
   return (
-    <button className={`to-top ${show ? 'show' : ''}`} aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>
+    <button className={`to-top ${show ? 'show' : ''}`} aria-label="Back to top" onClick={() => scrollTo(0)}>↑</button>
   )
 }
