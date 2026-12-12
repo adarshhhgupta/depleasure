@@ -13,7 +13,10 @@ export default function Events() {
             <p className="muted">From small family gatherings to larger celebrations, our team plans space, food and stay together.</p>
             <Link to="/#contact" className="btn" style={{ marginTop: 24 }}>Plan an event</Link>
           </div>
-          <ul className="list">{eventTypes.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+          <div>
+            <div className="figure evfig"><img src="/images/p/aqua-vista/conference-02.webp" alt="Conference hall at Aqua Vista" loading="lazy" /><span className="figure-cap">Aqua Vista · Conference hall</span></div>
+            <ul className="list">{eventTypes.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+          </div>
         </div>
       </div>
     </section>

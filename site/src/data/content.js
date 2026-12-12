@@ -8,7 +8,8 @@ export const CONTACT_PHONES = [
 export const CONTACT_EMAIL = 'depleasurehotel@gmail.com'
 export const WHATSAPP_NUMBER = '' // TODO: confirm with hotel (digits only with country code, e.g. '919933437437')
 
-export const diningImage = pic('dp-food', 900, 1000)
+export const diningImage = '/images/p/aqua-vista/dining-06.webp'
+export const dishPhotos = ['/images/p/aqua-vista/t/dining-05.webp', '/images/p/aqua-vista/t/dining-14.webp', '/images/p/aqua-vista/t/dining-04.webp']
 
 export const experiences = [
   ['Coastal & hill walks', 'Unrushed mornings shaped by the shore in Digha and Mandarmani, or the hills of Darjeeling.'],

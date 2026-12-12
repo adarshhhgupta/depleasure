@@ -1,4 +1,4 @@
-import { diningImage, dishes } from '../data/content'
+import { diningImage, dishes, dishPhotos } from '../data/content'
 import useReveal from '../useReveal'
 
 export default function Culinary() {
@@ -15,7 +15,7 @@ export default function Culinary() {
               e.currentTarget.style.visibility = 'hidden'
             }}
           />
-          <span className="figure-cap">Regional dining · Placeholder photo</span>
+          <span className="figure-cap">Aqua Vista · Restaurant</span>
         </div>
         <div>
           <p className="eyebrow">Dining</p>
@@ -33,6 +33,9 @@ export default function Culinary() {
               </li>
             ))}
           </ul>
+          <div className="dishes">
+            {dishPhotos.map((d) => <img key={d} src={d} alt="A dish from our kitchens" loading="lazy" />)}
+          </div>
         </div>
       </div>
     </section>

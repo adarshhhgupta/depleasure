@@ -3,6 +3,16 @@ import { Link } from 'react-router-dom'
 import BookingBar from '../components/BookingBar'
 import useReveal from '../useReveal'
 import { properties, roomPic } from '../data/properties'
+import { photos, tours } from '../data/photos'
+import RoomTour from '../components/RoomTour'
+import PhotoGallery from '../components/PhotoGallery'
+
+const openTour = (slug, room) => window.dispatchEvent(new CustomEvent('open-tour', { detail: { slug, room } }))
+const ORDER = ['Exterior', 'Dining', 'Swimming pool', 'Views', 'Terrace', 'Lounges & common areas', 'Reception', 'Conference & events', 'Parking', 'Bathrooms']
+const SPACE_NOTE = {
+  'Dining': 'Restaurant & dining', 'Swimming pool': 'Pool & deck', 'Lounges & common areas': 'Lounges', 'Reception': 'Reception',
+  'Exterior': 'Exterior', 'Views': 'Views', 'Conference & events': 'Conference & business', 'Terrace': 'Terrace', 'Parking': 'Parking', 'Bathrooms': 'Bathrooms',
+}
 
 export default function PropertyPage({ property: p }) {
   const r1 = useReveal()
@@ -11,7 +21,12 @@ export default function PropertyPage({ property: p }) {
   const others = properties.filter((x) => x.slug !== p.slug)
   const views = [...new Set(p.rooms.map((r) => r.view).filter(Boolean))]
   const [view, setView] = useState('All')
-  useEffect(() => setView('All'), [p.slug])
+  const [gcat, setGcat] = useState('All')
+  const gallery = photos[p.slug] || []
+  const tour = tours[p.slug] || []
+  const spaces = [...new Set(gallery.map((g) => g.cat))].filter((c) => c !== 'Rooms').sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map((c) => ({ c, list: gallery.filter((g) => g.cat === c) }))
+  const tourCount = tour.reduce((a, r) => a + r.scenes.length, 0)
+  useEffect(() => { setView('All'); setGcat('All') }, [p.slug])
   const rooms = p.rooms.map((r, i) => ({ ...r, i })).filter((r) => view === 'All' || r.view === view)
 
   useEffect(() => {
@@ -103,7 +118,7 @@ export default function PropertyPage({ property: p }) {
             <article className="room" key={r.i}>
               <div className="rimg">
                 <img
-                  src={roomPic(p.slug, r.i)}
+                  src={roomPic(p.slug, r, r.i)}
                   alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
                   loading="lazy"
                   onError={(e) => {
@@ -112,7 +127,13 @@ export default function PropertyPage({ property: p }) {
                 />
                 {r.view && <span className="rview">{r.view}</span>}
               </div>
+              {r.tour && (
+                <button type="button" className="rtour" onClick={() => openTour(p.slug, r.tour)} aria-label={`Room tour: ${r.name}`}>
+                  <span aria-hidden="true">◉</span> Room tour
+                </button>
+              )}
               <h3>{r.name}</h3>
+              {r.size && <span className="rsize">{r.size}</span>}
               <p>{r.desc}</p>
               {r.features?.length > 0 && (
                 <ul className="rfeat">
@@ -129,6 +150,55 @@ export default function PropertyPage({ property: p }) {
           ))}
         </div>
       </section>
+
+
+      {tour.length > 0 && (
+        <section className="tourfeat" style={{ '--bg': `url(${tour[0].scenes[0]})` }}>
+          <div className="wrap tourfeat-in">
+            <div>
+              <p className="eyebrow">Virtual room tour</p>
+              <h2>Step <em>inside</em> before you arrive.</h2>
+              <p className="lead">Walk room by room through {p.name}: {tour.length - 1} room types and {tourCount} views. Drag to look around, or let it play.</p>
+              <button type="button" className="btn" onClick={() => openTour(p.slug)}>Start the tour</button>
+            </div>
+            <div className="tourfeat-rooms">
+              {tour.map((t) => (
+                <button type="button" key={t.name} onClick={() => openTour(p.slug, t.name)}>
+                  <img src={t.scenes[0].replace(`/images/p/${p.slug}/`, `/images/p/${p.slug}/t/`)} alt="" loading="lazy" />
+                  <span><b>{t.name}</b><small>{t.scenes.length} view{t.scenes.length > 1 ? 's' : ''}</small></span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {spaces.length > 0 && (
+        <section className="sec wrap">
+          <div className="head rv">
+            <p className="eyebrow">Spaces &amp; amenities</p>
+            <h2>Everything <em>around</em> your room.</h2>
+          </div>
+          <div className="spaces">
+            {spaces.map(({ c, list }, k) => (
+              <button type="button" key={c} className={`space s${k}`} style={k === spaces.length - 1 && (spaces.length + 3) % 4 ? { gridColumn: `span ${5 - ((spaces.length + 3) % 4)}` } : undefined} onClick={() => { setGcat(c); document.getElementById('pgallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
+                <img src={list[0].thumb} alt={`${c} at ${p.name}`} loading="lazy" />
+                <span><b>{SPACE_NOTE[c] || c}</b><small>{list.length} photo{list.length > 1 ? 's' : ''} →</small></span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="sec wrap" style={{ paddingTop: 0 }}>
+        <div className="head rv">
+          <p className="eyebrow">Gallery · {gallery.length} photos</p>
+          <h2>{p.name}, <em>in pictures.</em></h2>
+        </div>
+        <PhotoGallery items={gallery} id="pgallery" cat={gcat} onCat={setGcat} limit={18} />
+      </section>
+
+      <RoomTour slug={p.slug} propertyName={p.name} />
 
       <section className="band sand">
         <div className="sec wrap">

@@ -1,90 +1,31 @@
-import { useEffect, useState } from 'react'
 import { properties } from '../data/properties'
+import { photos } from '../data/photos'
+import PhotoGallery from './PhotoGallery'
 import useReveal from '../useReveal'
+
+// Curated picks per property for the home page (file names in /images/p/<slug>/)
+const PICKS = {
+  'aqua-vista': ['facade-01', 'pool-01', 'lounge-01', 'rooms-02', 'dining-06', 'pool-11', 'conference-02', 'reception-02', 'rooms-15', 'dining-01'],
+  'balukona-beach-resort': ['facade-03', 'pool-01', 'terrace-01', 'dining-02', 'rooms-12', 'view-01', 'lounge-06', 'facade-04', 'rooms-08'],
+  'norling-retreat': ['facade-01', 'dining-01', 'rooms-12', 'lounge-05', 'reception-01', 'rooms-05', 'dining-02', 'rooms-14', 'facade-03'],
+}
 
 export default function Gallery() {
   const r = useReveal()
-  const [open, setOpen] = useState(null)
-  const [lbError, setLbError] = useState(false)
-
-  const items = properties.flatMap((p) =>
-    p.images.slice(1).map((src, i) => ({
-      src,
-      alt: `${p.name} (${p.place}) — View ${i + 1}`,
-      caption: `${p.name} · ${p.place}`,
-    }))
-  )
-
-  useEffect(() => {
-    if (!open) return
-    setLbError(false)
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-
+  const items = []
+  const lists = properties.map((p) => PICKS[p.slug].map((n) => {
+    const ph = (photos[p.slug] || []).find((x) => x.src.endsWith(`/${n}.webp`))
+    return ph && { ...ph, property: p.name, label: `${p.name} · ${ph.room || ph.cat}` }
+  }).filter(Boolean))
+  // interleave so the grid mixes properties
+  for (let i = 0; i < 12; i++) lists.forEach((l) => l[i] && items.push(l[i]))
   return (
     <section className="sec wrap" id="gallery" style={{ paddingTop: 0 }}>
-      <div className="head rv">
+      <div className="head rv" ref={r}>
         <p className="eyebrow">Gallery</p>
-        <h2>
-          A look <em>around.</em>
-        </h2>
+        <h2>A look <em>around.</em></h2>
       </div>
-      <div className="grid rv" ref={r}>
-        {items.map((it, n) => (
-          <button
-            type="button"
-            key={it.alt}
-            className={`gi g${n}`}
-            onClick={() => setOpen(it)}
-            aria-label={`Open ${it.alt}`}
-          >
-            <img
-              src={it.src}
-              alt={it.alt}
-              loading="lazy"
-              onError={(e) => {
-                e.currentTarget.style.visibility = 'hidden'
-              }}
-            />
-            <span className="gcap">{it.caption}</span>
-          </button>
-        ))}
-      </div>
-      {open && (
-        <div
-          className="lightbox"
-          onClick={() => setOpen(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={open.alt}
-        >
-          {!lbError ? (
-            <img
-              src={open.src}
-              alt={open.alt}
-              onClick={(e) => e.stopPropagation()}
-              onError={() => setLbError(true)}
-            />
-          ) : (
-            <div className="lightbox-fallback" onClick={(e) => e.stopPropagation()}>
-              {open.caption}
-            </div>
-          )}
-          <span className="lightbox-cap">{open.alt}</span>
-          <button
-            type="button"
-            className="lightbox-close"
-            aria-label="Close gallery preview"
-            onClick={() => setOpen(null)}
-          >
-            ✕
-          </button>
-        </div>
-      )}
+      <PhotoGallery items={items} filterKey="property" limit={12} />
     </section>
   )
 }

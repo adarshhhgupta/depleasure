@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depleasure signage theme options</title>
+<style>
+body{margin:0;background:#0f0d0b;color:#f3e7cf;font:15px/1.5 system-ui,sans-serif;padding:32px 20px 90px}
+h1{font:600 22px system-ui;margin:0 0 4px;color:#ffd978}.sub{color:#a99c82;margin:0 0 20px}
+.pal{display:flex;gap:10px;margin:0 0 26px;flex-wrap:wrap;font-size:12px;color:#a99c82}
+.pal i{display:inline-block;width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px;max-width:1300px;margin:auto}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:34px 30px;cursor:pointer;border:2px solid transparent;transition:.2s;
+background:radial-gradient(120% 90% at 20% 0%,#2a241d,#14110e 70%);box-shadow:0 20px 50px -26px #000}
+.card::before{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.card:hover{transform:translateY(-3px)}.card.sel{border-color:#ffc94d}
+.no{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffc94d;position:relative}
+.name{font:12px system-ui;color:#a99c82;margin:2px 0 22px;position:relative}
+.script{font-size:46px;line-height:1;color:#ffe29a;text-shadow:0 0 18px #ffb52e99,0 2px 0 #5a3b0a;position:relative;margin-bottom:-6px;transform:rotate(-4deg);transform-origin:left}
+.big{font-size:clamp(46px,5.4vw,64px);line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff4d1;
+text-shadow:0 0 6px #ffd978,0 0 28px #ffa51f99,3px 4px 0 #3a2508;position:relative;margin:6px 0 18px}
+p{color:#cdbf9f;position:relative;margin:0 0 18px}
+.btn{position:relative;display:inline-block;background:linear-gradient(#ffd978,#e8a92c);color:#2a1c06;border-radius:999px;padding:12px 26px;font-weight:700;font-size:14px;box-shadow:0 0 26px #ffb52e66}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#ffc94d;color:#2a1c06;padding:14px 20px;text-align:center;font:600 14px system-ui}
+</style></head><body>
+<h1>Depleasure: signage-inspired theme</h1>
+<p class="sub">Based on your Aqua Vista sign: bold wedge-serif capitals, a flowing script and warm backlit gold on dark stone. Click a card to select.</p>
+<div class="pal"><span><i style="background:#14110e"></i>Stone #14110e</span><span><i style="background:#2a241d"></i>Slate #2a241d</span><span><i style="background:#e8a92c"></i>Brass #e8a92c</span><span><i style="background:#ffd978"></i>Glow #ffd978</span><span><i style="background:#fff4d1"></i>Cream #fff4d1</span></div>
+<div class="grid" id="g"></div><div id="bar">Nothing selected yet</div>
+<script>
+const F=[
+["Bevan","bevan","400","Playball","playball","400","Closest to the sign: heavy slab-wedge caps"],
+["Alfa Slab One","alfa-slab-one","400","Yellowtail","yellowtail","400","Very bold slab, retro marquee energy"],
+["Abril Fatface","abril-fatface","400","Kaushan Script","kaushan-script","400","Fat Didone caps, brush-like script"],
+["Gloock","gloock","400","Lobster Two","lobster-two","400","Soft wedge serif, friendly script"],
+["Playfair Display","playfair-display","900","Great Vibes","great-vibes","400","Elegant high-contrast, formal script"],
+["Chonburi","chonburi","400","Damion","damion","400","Sharp and dramatic with a casual script"]
+];
+let h='';
+F.forEach(([d,dp,dw,s,sp,sw,note],i)=>{
+ ['<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/'+dp+'/'+dw+'.css">','<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/'+sp+'/'+sw+'.css">'].forEach(x=>document.head.insertAdjacentHTML('beforeend',x));
+ h+=`<div class="card" data-t="Option ${i+1}: ${d} + ${s}"><div class="no">Option ${i+1}</div><div class="name">${d} (headings) + ${s} (accent script). ${note}</div>
+ <div class="script" style="font-family:'${s}',cursive">De Pleasure</div>
+ <div class="big" style="font-family:'${d}',serif;font-weight:${dw}">Aqua Vista</div>
+ <p style="font-family:system-ui">Coastal stays in New Digha, Mandarmani and the Darjeeling hills.</p><span class="btn">Check availability</span></div>`});
+g.innerHTML=h;
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');bar.textContent='Selected: '+c.dataset.t});
+</script></body></html>

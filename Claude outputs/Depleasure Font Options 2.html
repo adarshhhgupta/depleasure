@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depleasure font options, round 2</title>
+<style>
+body{margin:0;background:#eceee9;color:#1f2a24;font:15px/1.5 system-ui,sans-serif;padding:32px 20px 80px}
+h1{font:600 22px system-ui;margin:0 0 4px}.sub{color:#5b665f;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px;max-width:1300px;margin:auto}
+.card{background:#fbfaf6;border-radius:22px;padding:28px;box-shadow:0 14px 40px -24px rgba(20,30,25,.5);border:2px solid transparent;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px)}.card.sel{border-color:#a67c3d}
+.no{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#a67c3d}
+.name{font:12px system-ui;color:#6a746d;margin:2px 0 18px}
+.k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6a746d}
+h2{font-weight:inherit;font-size:38px;line-height:1.08;margin:8px 0 12px}
+h2 em{color:#a67c3d}
+p{margin:0 0 16px;color:#46514a}
+.room{background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;border:1px solid #e3e5df}
+.room h3{margin:0 0 4px;font-weight:400;font-size:22px}
+.room small{color:#6a746d}
+.btn{display:inline-block;background:#1f2a24;color:#fff;border-radius:999px;padding:12px 24px;font-weight:600;font-size:14px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#1f2a24;color:#fff;padding:14px 20px;text-align:center;font:14px system-ui}
+</style></head><body>
+<h1>Depleasure: font options</h1>
+<p class="sub">Click a card to select it. Your choice shows in the bar at the bottom. Then tell me the number.</p>
+<div class="grid" id="g"></div><div id="bar">Nothing selected yet</div>
+<script>
+const F=[
+["Italiana","italiana","Figtree","figtree","400","Thin, elegant display caps-and-lowercase, couture feel"],
+["Gloock","gloock","Outfit","outfit","400","Bold, high-contrast serif with a vintage poster look"],
+["Young Serif","young-serif","Albert Sans","albert-sans","400","Chunky, friendly, handcrafted serif"],
+["Gilda Display","gilda-display","Work Sans","work-sans","400","Engraved, old-world stationery elegance"],
+["Syne","syne","Inter","inter","600","Wide, artistic, very distinctive modern look"],
+["Yeseva One","yeseva-one","Josefin Sans","josefin-sans","400","Art-deco glamour, geometric and romantic"],
+["Bricolage Grotesque","bricolage-grotesque","Hanken Grotesk","hanken-grotesk","600","Quirky contemporary sans, boutique and playful"],
+["Marcellus","marcellus","Sora","sora","400","Roman inscription feel, calm and architectural"]
+];
+const css=(p,w)=>`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/${p}/${w}.css">`;
+let h='';
+F.forEach(([d,dp,b,bp,w,note],i)=>{
+ document.head.insertAdjacentHTML('beforeend',css(dp,w)+css(bp,'400')+css(bp,'600'));
+ const it='normal';
+ h+=`<div class="card" data-n="${i+1}" data-d="${d}" data-b="${b}" style="font-family:'${b}',sans-serif">
+ <div class="no">Option ${i+1}</div><div class="name">${d} + ${b}. ${note}</div>
+ <div class="k">New Digha · Mandarmani · Darjeeling</div>
+ <h2 style="font-family:'${d}',serif;font-weight:${w}">Stay where the <em style="font-style:${it}">horizon</em> meets the everyday.</h2>
+ <p>Three stays by the sea and in the hills, run with warm, attentive hospitality.</p>
+ <div class="room"><h3 style="font-family:'${d}',serif">Super Deluxe Room</h3><small>Pool view · 10 rooms · Rate on request</small></div>
+ <span class="btn">Check availability</span></div>`});
+g.innerHTML=h;
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+ bar.textContent=`Selected: Option ${c.dataset.n}. ${c.dataset.d} + ${c.dataset.b}`});
+</script></body></html>
