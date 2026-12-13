@@ -9,10 +9,11 @@ export function warmImages() {
   if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return
   const start = () => {
     const step = () => {
-      const next = [...document.querySelectorAll('img[loading="lazy"]')].slice(0, 6)
+      const small = window.innerWidth <= 700
+      const next = [...document.querySelectorAll('img[loading="lazy"]')].slice(0, small ? 3 : 6)
       if (!next.length) return
       next.forEach((im) => { im.loading = 'eager' })
-      timer = setTimeout(step, 350)
+      timer = setTimeout(step, small ? 700 : 350)
     }
     timer = setTimeout(step, 1200)
   }

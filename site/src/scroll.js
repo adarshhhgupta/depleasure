@@ -18,7 +18,11 @@ function measure() {
   maxScroll = document.documentElement.scrollHeight - window.innerHeight
 }
 
+// Phones and tablets: their layouts are static, so skip the per-frame scroll effects entirely.
+const compact = window.matchMedia('(max-width: 960px)')
+
 function update() {
+  if (compact.matches) { listeners.forEach((fn) => fn(window.scrollY, maxScroll)); return }
   const vh = window.innerHeight
   const y = window.scrollY
   // Read every position first, then write, so the browser lays out once per frame.
