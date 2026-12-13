@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { startScroll, refreshScroll } from './scroll'
+import { warmImages } from './warm'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -25,6 +26,7 @@ export default function App() {
   }, [pathname])
   useEffect(() => startScroll(), [])
   useEffect(() => refreshScroll(), [pathname])
+  useEffect(() => warmImages(), [pathname])
 
   // Liquid-glass highlight that follows the pointer.
   useEffect(() => {

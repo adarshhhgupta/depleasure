@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { onScroll } from '../scroll'
 import { properties } from '../data/properties'
 import { LiquidButton } from './ui/LiquidButton'
+
+const DARK = '.hero, .phero, .band:not(.sand), .tourfeat, .showcase, .pcard, .vmodal'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const [overDark, setOverDark] = useState(true)
+  const onPhoto = overDark && !open && !/privacy|terms/.test(pathname)
   const bar = useRef(null)
 
   useEffect(() => onScroll((y, max) => {
     setScrolled(y > 40)
+    // Switch the header to white type whenever it sits over a photo or a dark section.
+    const under = document.elementFromPoint(window.innerWidth / 2, 96)
+    setOverDark(!!under?.closest(DARK))
     if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`
   }), [])
 
@@ -34,7 +42,7 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className={`header ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
+    <header className={`header ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''} ${onPhoto ? 'on-photo' : ''}`}>
       <div className="progress" ref={bar} />
       <div className="topbar">
         <span>Book direct for the best available rate</span>

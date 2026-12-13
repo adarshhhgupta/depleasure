@@ -36,8 +36,12 @@ function update() {
   listeners.forEach((fn) => fn(y, maxScroll))
 }
 
+// Older or low-power laptops: keep the browser's own scrolling and drop the heavy glass.
+const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4
+
 export function startScroll() {
-  if (finePointer.matches && !reduced.matches) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 })
+  if (lowEnd) document.documentElement.classList.add('lite')
+  if (finePointer.matches && !reduced.matches && !lowEnd) lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1 })
 
   let raf = 0
   let lastY = -1

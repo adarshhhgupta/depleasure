@@ -20,8 +20,8 @@ export const properties = [
     name: 'Aqua Vista',
     place: 'New Digha',
     address: 'B1 Sector, near Jahaj Bari, New Digha, West Bengal',
-    tagline: 'Mornings that begin with the sea.',
-    desc: 'A coastal hotel in New Digha, B1 Sector, near Jahaj Bari. Designed as a calm, dependable base for seaside weekends and family stays.',
+    tagline: 'Bay of Bengal mornings, poolside afternoons.',
+    desc: 'New Digha is where Bengal comes to meet the sea: sunrise over the Bay of Bengal, sea breeze on the promenade and fresh catch on every menu. Aqua Vista gives you a calm base for all of it, in B1 Sector near Jahaj Bari, with a pool for the afternoons and rooms made for families and seaside weekends.',
     facts: [
       ['New Digha', 'B1 Sector'],
       ['Landmark', 'Near Jahaj Bari'],
@@ -50,8 +50,8 @@ export const properties = [
     name: 'Balukona Beach Resort',
     place: 'Mandarmani',
     address: 'Mandarmani, West Bengal',
-    tagline: 'Open sand, long skies, golden evenings.',
-    desc: 'A beach resort in Mandarmani, West Bengal. Built for unhurried days by the coast and relaxed gatherings.',
+    tagline: 'Mandarmani’s quiet shore, at your own slow pace.',
+    desc: 'Mandarmani is the quieter side of the Bengal coast: a long, wide beach, open skies and evenings that turn gold over the sand. Balukona Beach Resort is built for exactly that, with unhurried days by the sea, relaxed gatherings and a small, personal resort to come home to.',
     facts: [
       ['Location', 'Mandarmani'],
       ['Setting', 'Beach resort'],
@@ -76,8 +76,8 @@ export const properties = [
     name: 'Norling Retreat',
     place: 'Darjeeling',
     address: '14/4 AJC Bose Road, Lal Kothi Road, near Circuit House, Darjeeling 734101',
-    tagline: 'A quiet hill stay above the town.',
-    desc: 'A hill hotel on AJC Bose Road / Lal Kothi Road, near Circuit House in Darjeeling. A serene retreat for misty mornings and unhurried hill stays.',
+    tagline: 'Misty mornings and tea-country calm in Darjeeling.',
+    desc: 'Darjeeling is mist rolling over tea gardens, the toy train winding through town and cool, clear hill air. Norling Retreat is a quiet hill stay on AJC Bose Road near the Circuit House, away from the bustle, for slow mornings with hot tea and unhurried days in the hills.',
     facts: [
       ['Darjeeling', '734101'],
       ['Landmark', 'Near Circuit House'],

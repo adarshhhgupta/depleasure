@@ -135,14 +135,18 @@ export default function PropertyPage({ property: p }) {
                   alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
                 />
                 {r.view && <span className="rview">{r.view}</span>}
+                {r.tour && (
+                  <button type="button" className="rtour" onClick={() => openTour(p.slug, r.tour)} aria-label={`Room tour: ${r.name}`}>
+                    <span aria-hidden="true">◉</span> Room tour
+                  </button>
+                )}
               </div>
-              {r.tour && (
-                <button type="button" className="rtour" onClick={() => openTour(p.slug, r.tour)} aria-label={`Room tour: ${r.name}`}>
-                  <span aria-hidden="true">◉</span> Room tour
-                </button>
-              )}
               <h3>{r.name}</h3>
-              {r.size && <span className="rsize">{r.size}</span>}
+              {r.size && (
+                <div className="rspec">
+                  {r.size.split('·').map((x) => <span key={x}>{x.trim()}</span>)}
+                </div>
+              )}
               <p>{r.desc}</p>
               {r.features?.length > 0 && (
                 <ul className="rfeat">
@@ -150,8 +154,9 @@ export default function PropertyPage({ property: p }) {
                 </ul>
               )}
               <div className="rmeta">
-                <span>
-                  {r.numbers ? `${r.numbers.length} ${r.numbers.length === 1 ? 'room' : 'rooms'} · ` : ''}Rate on request
+                <span className="rcount">
+                  {r.numbers && <b>{r.numbers.length} {r.numbers.length === 1 ? 'room' : 'rooms'}</b>}
+                  <small>Rate on request</small>
                 </span>
                 <LiquidButton as={Link} to="#book" variant="clear" className="lq-link">Reserve</LiquidButton>
               </div>

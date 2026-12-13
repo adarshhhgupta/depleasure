@@ -17,7 +17,7 @@ function Count({ to }) {
   }, [to])
   return <span ref={ref}>{n}</span>
 }
-const STATEMENT = 'Two beaches on the Bay of Bengal. One retreat in the *Darjeeling *hills. One way of *looking *after *you.'.split(' ')
+const STATEMENT = 'Sunrise over the sea at *New *Digha. Long, quiet sands at *Mandarmani. Mist and tea gardens in *Darjeeling. Three places, one *warm *welcome.'.split(' ')
 
 export default function About() {
   const r = useReveal()
@@ -40,8 +40,8 @@ export default function About() {
           <h2>One group, <em>three</em> distinct places.</h2>
         </div>
         <div>
-          <p className="muted">Depleasure Hotels &amp; Hospitality operates three stays across eastern India: a coastal hotel in New Digha, a beach resort in Mandarmani and a hill retreat in Darjeeling.</p>
-          <p className="muted">Each property keeps its own character, with the same attention to comfort, service and honest hospitality.</p>
+          <p className="muted">Bengal's favourite getaways, each with a Depleasure stay of its own. In New Digha, Aqua Vista puts you close to the Bay of Bengal, with sea air in the mornings and a pool to come back to. In Mandarmani, Balukona Beach Resort sits on one of the coast's wide, unhurried beaches, made for long walks and golden evenings. In Darjeeling, Norling Retreat is a quiet hill stay near the Circuit House, for misty mornings, hot tea and the hills at your window.</p>
+          <p className="muted">Three very different places, looked after by one team with the same care, comfort and honest hospitality.</p>
           <div className="stats"><div><b><Count to={3} /></b><span>Properties</span></div><div><b><Count to={2} /></b><span>Coasts &amp; hills</span></div><div><b><Count to={1} /></b><span>Team</span></div></div>
         </div>
       </div>

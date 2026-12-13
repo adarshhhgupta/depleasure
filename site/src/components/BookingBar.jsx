@@ -95,12 +95,12 @@ export default function BookingBar({ defaultProperty }) {
       <label className="f-date">
         Arrival
         <span className={`dateval ${arrive ? '' : 'empty'}`}>{fmt(arrive) || 'Add date'}</span>
-        <input type="date" name="arrive" min={today} value={arrive} onChange={(e) => setArrive(e.target.value)} />
+        <input type="date" onClick={(e) => e.currentTarget.showPicker?.()} name="arrive" min={today} value={arrive} onChange={(e) => setArrive(e.target.value)} />
       </label>
       <label className="f-date">
         Departure
         <span className={`dateval ${depart ? '' : 'empty'}`}>{fmt(depart) || 'Add date'}</span>
-        <input type="date" name="depart" min={arrive || today} value={depart} onChange={(e) => setDepart(e.target.value)} />
+        <input type="date" onClick={(e) => e.currentTarget.showPicker?.()} name="depart" min={arrive || today} value={depart} onChange={(e) => setDepart(e.target.value)} />
       </label>
       <label className="f-guests">
         Guests
