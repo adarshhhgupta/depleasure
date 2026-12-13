@@ -6,7 +6,7 @@ export const CONTACT_PHONES = [
   { label: '+91 97342 13740', href: 'tel:+919734213740' },
 ]
 export const CONTACT_EMAIL = 'depleasurehotel@gmail.com'
-export const WHATSAPP_NUMBER = '' // TODO: confirm with hotel (digits only with country code, e.g. '919933437437')
+export const WHATSAPP_NUMBER = '919933437437'
 
 export const diningImage = '/images/p/aqua-vista/dining-06.webp'
 export const dishPhotos = ['/images/p/aqua-vista/t/dining-05.webp', '/images/p/aqua-vista/t/dining-14.webp', '/images/p/aqua-vista/t/dining-04.webp']

@@ -14,6 +14,7 @@ import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import { GlassFilter } from './components/ui/LiquidButton'
 import { VideoModal } from './components/VideoStories'
+import BookChoice from './components/BookChoice'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -68,6 +69,7 @@ export default function App() {
       <Footer />
       <GlassFilter />
       <VideoModal />
+      <BookChoice />
       <ScrollToTop />
       <MobileDock />
     </>

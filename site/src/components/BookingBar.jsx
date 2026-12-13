@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import { properties } from '../data/properties'
-import { WHATSAPP_NUMBER } from '../data/content'
+import { openBookChoice } from './BookChoice'
 import { LiquidButton } from './ui/LiquidButton'
 
 const MOBILE = '(max-width: 700px)'
@@ -61,17 +61,10 @@ export default function BookingBar({ defaultProperty }) {
       return
     }
 
-    // TODO: Connect real booking engine, WhatsApp, or email hand-off here.
-    // Example WhatsApp hand-off when WHATSAPP_NUMBER is confirmed in data/content.js:
-    // if (WHATSAPP_NUMBER) {
-    //   const text = encodeURIComponent(`Availability request for ${p.name}: ${arrive} to ${depart}, ${guests}`)
-    //   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer')
-    // }
-
     setIsError(false)
-    setMsg(
-      `Availability check noted for ${p.name} (${arrive} to ${depart}, ${guests}). Direct booking hand-off to be connected${WHATSAPP_NUMBER ? '' : ' once hotel phone/booking engine is confirmed'}.`
-    )
+    setMsg('')
+    setSheet(false)
+    openBookChoice({ slug: p.slug, arrive, depart, guests })
   }
 
   const status = msg && (

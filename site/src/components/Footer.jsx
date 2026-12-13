@@ -32,7 +32,7 @@ export default function Footer() {
           <Link to="/#experiences">Experiences</Link>
           <Link to="/#culinary">Dining</Link>
           <Link to="/#events">Events</Link>
-          <Link to="/#offers">Offers</Link>
+          <Link to="/#locations">Locations</Link>
         </div>
         <div>
           <h5>Contact</h5>

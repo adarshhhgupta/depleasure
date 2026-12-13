@@ -1,3 +1,4 @@
+import { openBookChoice } from '../components/BookChoice'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BookingBar from '../components/BookingBar'
@@ -12,6 +13,7 @@ import { guestVideos, moments, welcomePhotos, showcases } from '../data/videos'
 import Showcase from '../components/Showcase'
 import { PropertyAmenities } from '../components/Amenities'
 import PhotoGallery from '../components/PhotoGallery'
+import PropertyMap from '../components/PropertyMap'
 import { LiquidButton } from '../components/ui/LiquidButton'
 
 const openTour = (slug, room) => window.dispatchEvent(new CustomEvent('open-tour', { detail: { slug, room } }))
@@ -19,6 +21,63 @@ const ORDER = ['Exterior', 'Dining', 'Swimming pool', 'Views', 'Terrace', 'Loung
 const SPACE_NOTE = {
   'Dining': 'Restaurant & dining', 'Swimming pool': 'Pool & deck', 'Lounges & common areas': 'Lounges', 'Reception': 'Reception',
   'Exterior': 'Exterior', 'Views': 'Views', 'Conference & events': 'Conference & business', 'Terrace': 'Terrace', 'Parking': 'Parking', 'Bathrooms': 'Bathrooms',
+}
+
+function RoomCard({ g, p, view }) {
+  const first = Math.max(0, g.variants.findIndex((v) => v.view === view))
+  const [k, setK] = useState(first)
+  useEffect(() => setK(first), [first])
+  const r = g.variants[k] || g.variants[0]
+  const size = r.size
+  const features = r.features
+  const tour = r.tour || g.variants.find((v) => v.tour)?.tour
+  const n = r.numbers?.length
+  return (
+    <article className="room">
+      <div className="rimg" style={tone(roomPic(p.slug, r, r.i))}>
+        <Img
+          key={r.i}
+          sizes="(max-width: 700px) 82vw, (max-width: 960px) 92vw, 410px"
+          src={roomPic(p.slug, r, r.i)}
+          alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
+        />
+        {r.view && <span className="rview">{r.view}</span>}
+        {tour && (
+          <button type="button" className="rtour" onClick={() => openTour(p.slug, tour)} aria-label={`Room tour: ${r.name}`}>
+            <span aria-hidden="true">◉</span> Room tour
+          </button>
+        )}
+      </div>
+      <h3>{g.name}</h3>
+      {size && (
+        <div className="rspec">
+          {size.split('·').map((x) => <span key={x}>{x.trim()}</span>)}
+        </div>
+      )}
+      <p>{r.desc}</p>
+      {g.variants.length > 1 && (
+        <div className="rvars" role="group" aria-label="Choose a view">
+          {g.variants.map((v, j) => (
+            <button type="button" key={v.i} className={j === k ? 'on' : ''} aria-pressed={j === k} onClick={() => setK(j)}>
+              {v.view || 'Standard'}{v.numbers ? <small>{v.numbers.length}</small> : null}
+            </button>
+          ))}
+        </div>
+      )}
+      {features?.length > 0 && (
+        <ul className="rfeat">
+          {features.map((f) => <li key={f}>{f}</li>)}
+        </ul>
+      )}
+      <div className="rmeta">
+        <span className="rcount">
+          {n ? <b>{n} {n === 1 ? 'room' : 'rooms'}</b> : null}
+          <small>Rate on request</small>
+        </span>
+        <LiquidButton variant="clear" className="lq-link" type="button" onClick={() => openBookChoice({ slug: p.slug, room: `${g.name}${r.view ? ` (${r.view})` : ''}` })}>Reserve</LiquidButton>
+      </div>
+    </article>
+  )
 }
 
 export default function PropertyPage({ property: p }) {
@@ -29,12 +88,20 @@ export default function PropertyPage({ property: p }) {
   const views = [...new Set(p.rooms.map((r) => r.view).filter(Boolean))]
   const [view, setView] = useState('All')
   const [gcat, setGcat] = useState('All')
+  const [tsel, setTsel] = useState(0)
   const gallery = photos[p.slug] || []
   const tour = tours[p.slug] || []
   const spaces = [...new Set(gallery.map((g) => g.cat))].filter((c) => c !== 'Rooms').sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map((c) => ({ c, list: gallery.filter((g) => g.cat === c) }))
   const tourCount = tour.reduce((a, r) => a + r.scenes.length, 0)
-  useEffect(() => { setView('All'); setGcat('All') }, [p.slug])
-  const rooms = p.rooms.map((r, i) => ({ ...r, i })).filter((r) => view === 'All' || r.view === view)
+  useEffect(() => { setView('All'); setGcat('All'); setTsel(0) }, [p.slug])
+  // Same room type in different views (e.g. Deluxe: pool view / no view) becomes one card.
+  const roomTypes = []
+  p.rooms.forEach((r, i) => {
+    let g = roomTypes.find((x) => x.name === r.name)
+    if (!g) roomTypes.push((g = { name: r.name, variants: [] }))
+    g.variants.push({ ...r, i })
+  })
+  roomTypes.splice(0, roomTypes.length, ...roomTypes.filter((g) => view === 'All' || g.variants.some((v) => v.view === view)))
 
   useEffect(() => {
     document.title = `${p.name}, ${p.place} — Depleasure Hotels & Hospitality`
@@ -126,42 +193,7 @@ export default function PropertyPage({ property: p }) {
           </div>
         )}
         <div className="cards3 snap rv" ref={r2}>
-          {rooms.map((r) => (
-            <article className="room" key={r.i}>
-              <div className="rimg" style={tone(roomPic(p.slug, r, r.i))}>
-                <Img
-                  sizes="(max-width: 700px) 82vw, (max-width: 960px) 92vw, 410px"
-                  src={roomPic(p.slug, r, r.i)}
-                  alt={`${r.name}${r.view ? `, ${r.view}` : ''} at ${p.name}`}
-                />
-                {r.view && <span className="rview">{r.view}</span>}
-                {r.tour && (
-                  <button type="button" className="rtour" onClick={() => openTour(p.slug, r.tour)} aria-label={`Room tour: ${r.name}`}>
-                    <span aria-hidden="true">◉</span> Room tour
-                  </button>
-                )}
-              </div>
-              <h3>{r.name}</h3>
-              {r.size && (
-                <div className="rspec">
-                  {r.size.split('·').map((x) => <span key={x}>{x.trim()}</span>)}
-                </div>
-              )}
-              <p>{r.desc}</p>
-              {r.features?.length > 0 && (
-                <ul className="rfeat">
-                  {r.features.map((f) => <li key={f}>{f}</li>)}
-                </ul>
-              )}
-              <div className="rmeta">
-                <span className="rcount">
-                  {r.numbers && <b>{r.numbers.length} {r.numbers.length === 1 ? 'room' : 'rooms'}</b>}
-                  <small>Rate on request</small>
-                </span>
-                <LiquidButton as={Link} to="#book" variant="clear" className="lq-link">Reserve</LiquidButton>
-              </div>
-            </article>
-          ))}
+          {roomTypes.map((g) => <RoomCard key={g.name} g={g} p={p} view={view} />)}
         </div>
       </section>
 
@@ -170,21 +202,35 @@ export default function PropertyPage({ property: p }) {
 
       {tour.length > 0 && (
         <section className="tourfeat">
-          <div className="tourfeat-bg"><Img src={tour[0].scenes[0]} sizes="(max-width: 700px) 100vw, 120vw" alt="" /></div>
+          <div className="tourfeat-bg" aria-hidden="true"><Img src={tour[tsel].scenes[0]} sizes="100vw" alt="" key={tsel} /></div>
           <div className="wrap tourfeat-in">
-            <div>
+            <div className="tf-copy">
               <p className="eyebrow">Virtual room tour</p>
               <h2>Step <em>inside</em> before you arrive.</h2>
-              <p className="lead">Walk room by room through {p.name}: {tour.length - 1} room types and {tourCount} views. Drag to look around, or let it play.</p>
-              <LiquidButton variant="gold" onClick={() => openTour(p.slug)}>Start the tour</LiquidButton>
+              <p className="lead">Walk room by room through {p.name}: {tour.length} spaces and {tourCount} views. Drag to look around, or let it play.</p>
+              <ul className="tf-stats">
+                <li><b>{tour.length}</b><span>Spaces</span></li>
+                <li><b>{tourCount}</b><span>Views</span></li>
+                <li><b>360°</b><span>Drag to look</span></li>
+              </ul>
+              <LiquidButton variant="gold" onClick={() => openTour(p.slug)}>Start the full tour</LiquidButton>
             </div>
-            <div className="tourfeat-rooms">
-              {tour.map((t) => (
-                <button type="button" key={t.name} onClick={() => openTour(p.slug, t.name)}>
-                  <Img src={t.scenes[0]} sizes="(max-width: 700px) 45vw, 220px" alt="" />
-                  <span><b>{t.name}</b><small>{t.scenes.length} view{t.scenes.length > 1 ? 's' : ''}</small></span>
-                </button>
-              ))}
+            <div className="tf-stage">
+              <button type="button" className="tf-view" onClick={() => openTour(p.slug, tour[tsel].name)} aria-label={`Open the tour of ${tour[tsel].name}`}>
+                <Img key={tsel} src={tour[tsel].scenes[0]} sizes="(max-width: 700px) 92vw, 640px" alt="" />
+                <span className="tf-corners" aria-hidden="true" />
+                <span className="tf-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg></span>
+                <span className="tf-cap"><small>Now viewing</small><b>{tour[tsel].name}</b><i>{tour[tsel].scenes.length} view{tour[tsel].scenes.length > 1 ? 's' : ''} · tap to enter</i></span>
+              </button>
+              <div className="tf-rooms" role="tablist" aria-label="Rooms in the tour">
+                {tour.map((t, i) => (
+                  <button type="button" role="tab" aria-selected={i === tsel} key={t.name} className={i === tsel ? 'on' : ''}
+                    onMouseEnter={() => setTsel(i)} onFocus={() => setTsel(i)} onClick={() => (i === tsel ? openTour(p.slug, t.name) : setTsel(i))}>
+                    <Img src={t.scenes[0]} sizes="72px" alt="" />
+                    <span><b>{t.name}</b><small>{t.scenes.length} view{t.scenes.length > 1 ? 's' : ''}</small></span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -220,6 +266,8 @@ export default function PropertyPage({ property: p }) {
       <RoomTour slug={p.slug} propertyName={p.name} />
 
       <GuestStories list={guestVideos[p.slug]} photos={welcomePhotos[p.slug]} lead={`Real guests, in their own words, about their stay at ${p.name}.`} />
+
+      <PropertyMap p={p} />
 
       <section className="band sand">
         <div className="sec wrap">

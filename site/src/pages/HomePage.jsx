@@ -9,7 +9,7 @@ import Properties from '../components/Properties'
 import Experiences from '../components/Experiences'
 import Culinary from '../components/Culinary'
 import Events from '../components/Events'
-import Offers from '../components/Offers'
+import { Locations } from '../components/PropertyMap'
 import Gallery from '../components/Gallery'
 import Feedback from '../components/Feedback'
 import Contact from '../components/Contact'
@@ -44,9 +44,9 @@ export default function HomePage() {
       <Experiences />
       <Culinary />
       <Events />
-      <Offers />
       <Gallery />
       <Feedback />
+      <Locations />
       <Contact />
     </>
   )

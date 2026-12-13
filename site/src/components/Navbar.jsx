@@ -73,7 +73,6 @@ export default function Navbar() {
           <Link to="/#experiences" onClick={close}>Experiences</Link>
           <Link to="/#culinary" onClick={close}>Dining</Link>
           <Link to="/#events" onClick={close}>Events</Link>
-          <Link to="/#offers" onClick={close}>Offers</Link>
           <Link to="/#gallery" onClick={close}>Gallery</Link>
           <Link to="/#feedback" onClick={close}>Reviews</Link>
           <Link to="/#contact" onClick={close}>Contact</Link>
