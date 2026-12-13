@@ -7,7 +7,12 @@ import useReveal from '../useReveal'
 import { properties, roomPic } from '../data/properties'
 import { photos, tours } from '../data/photos'
 import RoomTour from '../components/RoomTour'
+import { GuestStories, Moments } from '../components/VideoStories'
+import { guestVideos, moments, welcomePhotos, showcases } from '../data/videos'
+import Showcase from '../components/Showcase'
+import { PropertyAmenities } from '../components/Amenities'
 import PhotoGallery from '../components/PhotoGallery'
+import { LiquidButton } from '../components/ui/LiquidButton'
 
 const openTour = (slug, room) => window.dispatchEvent(new CustomEvent('open-tour', { detail: { slug, room } }))
 const ORDER = ['Exterior', 'Dining', 'Swimming pool', 'Views', 'Terrace', 'Lounges & common areas', 'Reception', 'Conference & events', 'Parking', 'Bathrooms']
@@ -74,6 +79,10 @@ export default function PropertyPage({ property: p }) {
       </section>
 
       <BookingBar defaultProperty={p.slug} />
+      {showcases[p.slug] && (
+        <Showcase {...showcases[p.slug]} eyebrow={`Property film · ${p.name}`} title={<>Take the <em>tour.</em></>}
+          text="A short film of the hotel, from the lobby to the pool. Sound is off until you turn it on." />
+      )}
 
       <section className="sec wrap">
         <div className="split rv" ref={r1}>
@@ -144,13 +153,15 @@ export default function PropertyPage({ property: p }) {
                 <span>
                   {r.numbers ? `${r.numbers.length} ${r.numbers.length === 1 ? 'room' : 'rooms'} · ` : ''}Rate on request
                 </span>
-                <Link to="#book">Reserve</Link>
+                <LiquidButton as={Link} to="#book" variant="clear" className="lq-link">Reserve</LiquidButton>
               </div>
             </article>
           ))}
         </div>
       </section>
 
+
+      <PropertyAmenities slug={p.slug} name={p.name} />
 
       {tour.length > 0 && (
         <section className="tourfeat">
@@ -160,7 +171,7 @@ export default function PropertyPage({ property: p }) {
               <p className="eyebrow">Virtual room tour</p>
               <h2>Step <em>inside</em> before you arrive.</h2>
               <p className="lead">Walk room by room through {p.name}: {tour.length - 1} room types and {tourCount} views. Drag to look around, or let it play.</p>
-              <button type="button" className="btn" onClick={() => openTour(p.slug)}>Start the tour</button>
+              <LiquidButton variant="gold" onClick={() => openTour(p.slug)}>Start the tour</LiquidButton>
             </div>
             <div className="tourfeat-rooms">
               {tour.map((t) => (
@@ -174,10 +185,12 @@ export default function PropertyPage({ property: p }) {
         </section>
       )}
 
+      <Moments list={moments[p.slug]} name={p.name} />
+
       {spaces.length > 0 && (
         <section className="sec wrap">
           <div className="head rv">
-            <p className="eyebrow">Spaces &amp; amenities</p>
+            <p className="eyebrow">Spaces</p>
             <h2>Everything <em>around</em> your room.</h2>
           </div>
           <div className="spaces">
@@ -200,6 +213,8 @@ export default function PropertyPage({ property: p }) {
       </section>
 
       <RoomTour slug={p.slug} propertyName={p.name} />
+
+      <GuestStories list={guestVideos[p.slug]} photos={welcomePhotos[p.slug]} lead={`Real guests, in their own words, about their stay at ${p.name}.`} />
 
       <section className="band sand">
         <div className="sec wrap">

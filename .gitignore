@@ -6,3 +6,8 @@
 
 # Wrangler local cache (contains account details)
 .wrangler/
+
+# Local secrets / EmailJS keys
+.env
+.env.local
+site/.env

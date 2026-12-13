@@ -68,7 +68,7 @@ export const properties = [
       { name: 'Quad Room', tour: 'Quad AC Room', size: '250 sq ft · Sleeps four', view: '', desc: 'A room for four guests.', features: ['Sleeps four'], numbers: [1016] },
       { name: 'Family Room', view: '', tour: 'Family AC Room', size: '250 sq ft · Queen bed', desc: 'A room set up for families.', numbers: [1015] },
     ],
-    images: ['/images/p/balukona-beach-resort/facade-03.webp', '/images/p/balukona-beach-resort/pool-01.webp', '/images/p/balukona-beach-resort/terrace-01.webp', '/images/p/balukona-beach-resort/dining-02.webp'],
+    images: ['/images/p/balukona-beach-resort/terrace-01.webp', '/images/p/balukona-beach-resort/pool-01.webp', '/images/p/balukona-beach-resort/facade-04.webp', '/images/p/balukona-beach-resort/dining-02.webp'],
   },
   {
     slug: 'norling-retreat',

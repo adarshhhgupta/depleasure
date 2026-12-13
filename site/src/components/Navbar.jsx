@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { onScroll } from '../scroll'
 import { properties } from '../data/properties'
+import { LiquidButton } from './ui/LiquidButton'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -69,11 +70,11 @@ export default function Navbar() {
           <Link to="/#feedback" onClick={close}>Reviews</Link>
           <Link to="/#contact" onClick={close}>Contact</Link>
           <div className="menu-foot">
-            <Link to="/#book" className="btn" onClick={close}>Check availability</Link>
+            <LiquidButton as={Link} to="/#book" variant="gold" onClick={close}>Check availability</LiquidButton>
             <p>Aqua Vista · Balukona · Norling</p>
           </div>
         </div>
-        <Link to="/#book" className="btn-outline nav-cta" onClick={close}>Reserve</Link>
+        <LiquidButton as={Link} to="/#book" variant="clear" className="nav-cta" onClick={close}>Reserve</LiquidButton>
         <button
           type="button"
           className="burger"

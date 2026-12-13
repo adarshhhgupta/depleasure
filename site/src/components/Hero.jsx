@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { heroSlides } from '../data/properties'
 import { HeroImg, blurOf } from './Img'
+import { LiquidButton } from './ui/LiquidButton'
 
 const N = heroSlides.length
 
@@ -57,8 +58,8 @@ export default function Hero() {
           Coastal stays in New Digha and Mandarmani, and a quiet hill retreat in Darjeeling.
         </p>
         <div className="row hero-actions">
-          <Link to="/#properties" className="btn">Explore our stays</Link>
-          <Link to="/#book" className="btn-ghost">Check availability</Link>
+          <LiquidButton as={Link} to="/#properties" variant="gold">Explore our stays</LiquidButton>
+          <LiquidButton as={Link} to="/#book" variant="clear">Check availability</LiquidButton>
         </div>
       </div>
       <div className="cue" aria-hidden="true"><span />Scroll</div>

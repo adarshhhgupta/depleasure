@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import { properties } from '../data/properties'
 import { WHATSAPP_NUMBER } from '../data/content'
+import { LiquidButton } from './ui/LiquidButton'
 
 const MOBILE = '(max-width: 700px)'
 const fmt = (v) =>
@@ -111,7 +112,7 @@ export default function BookingBar({ defaultProperty }) {
           <option value="Family / group">Family / group</option>
         </select>
       </label>
-      <button type="submit">Check availability</button>
+      <LiquidButton type="submit" variant="gold">Check availability</LiquidButton>
     </form>
   )
 

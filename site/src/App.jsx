@@ -11,6 +11,8 @@ import BalukonaPage from './pages/BalukonaPage'
 import NorlingPage from './pages/NorlingPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
+import { GlassFilter } from './components/ui/LiquidButton'
+import { VideoModal } from './components/VideoStories'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -62,6 +64,8 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <GlassFilter />
+      <VideoModal />
       <ScrollToTop />
       <MobileDock />
     </>
