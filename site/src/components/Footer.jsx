@@ -1,54 +1,62 @@
 import { Link } from 'react-router-dom'
 import { properties } from '../data/properties'
-import { CONTACT_EMAIL, CONTACT_PHONES } from '../data/content'
+import { CONTACT_EMAIL, CONTACT_PHONES, WHATSAPP_NUMBER } from '../data/content'
+import { openBookChoice } from './BookChoice'
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap fgrid">
+    <footer className="footer ft">
+      <div className="wrap ft-cta">
         <div>
-          <Link to="/" className="brand">
-            <img
-              src="/images/logo.webp"
-              width="320"
-              height="192"
-              loading="lazy"
-              alt="De Pleasure Hotels & Hospitality"
-              className="brand-logo footer-logo"
-            />
+          <p className="eyebrow">Your next stay</p>
+          <h3>By the sea or in the hills, <em>we'll</em> have your room ready.</h3>
+        </div>
+        <div className="ft-cta-btns">
+          {WHATSAPP_NUMBER && (
+            <a className="ft-btn ft-wa" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+          )}
+          <button type="button" className="ft-btn ft-gold" onClick={() => openBookChoice({ slug: properties[0].slug })}>Book a stay</button>
+        </div>
+      </div>
+
+      <div className="wrap ft-grid">
+        <div className="ft-brand">
+          <Link to="/" className="brand" aria-label="Depleasure home">
+            <img src="/images/logo.webp" width="320" height="192" loading="lazy" alt="De Pleasure Hotels & Hospitality" className="ft-logo" />
           </Link>
-          <p>Three hotels across the coast and hills of West Bengal.</p>
+          <p>Three stays across West Bengal: the sea at New Digha and Mandarmani, and the hills of Darjeeling.</p>
         </div>
         <div>
           <h5>Properties</h5>
           {properties.map((p) => (
-            <Link key={p.slug} to={p.path}>
-              {p.name}
+            <Link key={p.slug} to={p.path} className="ft-prop">
+              <b>{p.name}</b><small>{p.place}</small>
             </Link>
           ))}
         </div>
         <div>
           <h5>Explore</h5>
+          <Link to="/#about">About</Link>
           <Link to="/#experiences">Experiences</Link>
           <Link to="/#culinary">Dining</Link>
           <Link to="/#events">Events</Link>
+          <Link to="/#gallery">Gallery</Link>
           <Link to="/#locations">Locations</Link>
         </div>
         <div>
           <h5>Contact</h5>
-          <Link to="/#contact">Enquiries</Link>
           {CONTACT_PHONES.map((phone) => (
-            <a key={phone.href} href={phone.href}>
-              {phone.label}
-            </a>
+            <a key={phone.href} href={phone.href}>{phone.label}</a>
           ))}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          <span>depleasure.in · depleasure.co.in</span>
+          <Link to="/#contact">Send an enquiry →</Link>
         </div>
       </div>
-      <div className="wrap fcopy">
-        <span>&copy; {new Date().getFullYear()} Depleasure Hotels &amp; Hospitality</span>
-        <span>Operated by De Pleasure Hotels &amp; Hospitality</span>
+
+      <div className="wrap ft-mark" aria-hidden="true">De Pleasure</div>
+
+      <div className="wrap ft-copy">
+        <span>&copy; {new Date().getFullYear()} De Pleasure Hotels &amp; Hospitality · depleasure.in</span>
         <div className="flegal">
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/terms">Terms</Link>
