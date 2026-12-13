@@ -1,60 +1,52 @@
 # Depleasure Hotels & Hospitality — Website (`site/`)
 
-- **Live Website:** [https://depleasure.in](https://depleasure.in) · [https://depleasure.co.in](https://depleasure.co.in)
-- **Cloudflare Workers URL:** [https://depleasure.adarshgupta9890.workers.dev](https://depleasure.adarshgupta9890.workers.dev)
-- **Reservations / Contact:** `+91 99334 37437` · `+91 97342 13740` · `depleasurehotel@gmail.com`
+The production application: React 18 + Vite 5 single-page site for **De Pleasure Hotels & Hospitality**, served at [depleasure.in](https://depleasure.in) and [depleasure.co.in](https://depleasure.co.in).
 
-Multi-property React 18 + Vite 5 website for **De Pleasure Hotels & Hospitality** (**Depleasure**), serving `depleasure.in` and `depleasure.co.in` across three properties:
-
-- **Aqua Vista** — B1 Sector, near Jahaj Bari, New Digha, West Bengal (`/aqua-vista`, 59 rooms across 6 categories)
-- **Balukona Beach Resort** — Mandarmani, West Bengal (`/balukona-beach-resort`, 8 rooms across 3 categories)
-- **Norling Retreat** — 14/4 AJC Bose Road, Lal Kothi Road, near Circuit House, Darjeeling 734101 (`/norling-retreat`, 6 categories)
-
-See the root [README.md](../README.md) for the full system, frontend, and deployment architecture diagrams.
+For architecture diagrams, the tech stack, the media pipeline, the booking flow and performance numbers, see the root [README.md](../README.md).
 
 ## Commands
 
-Run all commands from inside `site/`:
+Run from inside `site/`:
 
 ```bash
 npm install        # install dependencies
-npm run dev        # start local Vite dev server
-npm run build      # output production bundle to site/dist/
-npm run preview    # preview the built dist/ locally
+npm run dev        # Vite dev server with hot reload (http://localhost:5173)
+npm run build      # production bundle to dist/
+npm run preview    # serve dist/ locally
+npx wrangler deploy  # publish to Cloudflare Workers
 ```
 
-## Deploy to Cloudflare Workers
+Enquiry form keys go in `site/.env` (copy `.env.example`). That file is git-ignored.
 
-`site/wrangler.jsonc` configures Cloudflare Workers Static Assets from `./dist` with `"not_found_handling": "single-page-application"`.
+## Where content lives
 
-From inside `site/`:
+| File | Holds |
+| :--- | :--- |
+| `src/data/properties.js` | Property names, addresses, descriptions, highlights, fact rows, room categories, hero slides |
+| `src/data/content.js` | Contact details, experiences, dining, events, offers, guest reviews |
+| `src/data/booking.js` | WhatsApp numbers and listing links used by the booking flow |
+| `src/data/maps.js` | Map pin coordinates and directions links |
+| `src/data/photos.js` | Photo manifest per property: categories, captions, room tags, tour sequences |
+| `src/data/videos.js` | Guest stories and property film entries |
+| `src/data/amenities.js` | Amenity lists shown on the home page and each property page |
 
-```bash
-npm run build
-npx wrangler deploy
-```
+Search for `TODO: confirm with hotel` to find every item still awaiting client confirmation.
 
-## How to edit content
+## Photos
 
-All hotel facts, room categories, offers, dining notes, and reviews live in two plain JavaScript files:
+Photos are not edited by hand in the code. To add or replace a photo:
 
-- `src/data/properties.js` — property names, addresses, taglines, descriptions, highlights, fact rows, room categories, and hero slides.
-- `src/data/content.js` — experiences, dining styles, event types, sample offers, sample reviews, and `WHATSAPP_NUMBER`.
+1. Put the optimised full-size WebP in `public/images/p/<property>/` (the `PICTURES/` folder holds the raw originals and is git-ignored).
+2. Run `python scripts/images.py` from `site/`. This creates the responsive sizes (`s/`, `t/`, `m/`, `h/`) and regenerates `src/data/imageMeta.js`.
+3. Add or update the entry in `src/data/photos.js`.
+4. Run `npm run build`, then deploy.
 
-Search for `// TODO: confirm with hotel` to find every placeholder item awaiting confirmation.
+Browsers cache photos for 7 days (`public/_headers`). Give a replacement photo a new file name if it must show immediately.
 
-## How to swap in real photos
+## Still needed from the client
 
-Images currently use sample `https://picsum.photos/seed/...` URLs via the single `pic()` helper in `src/data/properties.js`.
-
-1. Place real hotel photographs in `site/public/images/` (e.g. `aqua-vista-hero.jpg`, `balukona-hero.jpg`, `norling-hero.jpg`).
-2. Update `pic()` or replace the `images` arrays in `src/data/properties.js` and `diningImage` in `src/data/content.js` with `/images/<filename>.jpg`.
-
-## Things still needed from the client
-
-- **Real photographs:** exteriors, rooms, dining areas, and surroundings for all three properties.
-- **Room details & rates:** confirmed room names, room counts, facilities (e.g., pool, parking, 24-hour desk), and starting rates (currently `"Rate on request"` / `"To be confirmed"`).
-- **Phone, WhatsApp & email:** official reservation phone numbers, email addresses, and `WHATSAPP_NUMBER` in `src/data/content.js`.
-- **Booking-engine / enquiry choice:** confirm whether `BookingBar` and `Contact` should hand off to a booking engine URL, WhatsApp (`wa.me`), or an email/CRM backend.
-- **Verified guest reviews & offers:** replace `"Sample review"` and `"Sample offer"` entries in `src/data/content.js`.
-- **Legal pages:** final Privacy Policy (`src/pages/PrivacyPage.jsx`) and Terms & Conditions (`src/pages/TermsPage.jsx`) copy.
+- Confirmed room rates (currently "Rate on request") and room counts.
+- Per-property WhatsApp numbers in `src/data/booking.js`.
+- Amenities marked "to confirm".
+- Verified guest reviews to replace the sample entries in `src/data/content.js`.
+- Final Privacy Policy (`src/pages/PrivacyPage.jsx`) and Terms (`src/pages/TermsPage.jsx`) copy.
